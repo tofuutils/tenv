@@ -1683,6 +1683,8 @@ the `latest-allowed` or `min-required` strategies scan through your IAC files (s
 
 Hidden files (name starting with a dot, like `.terraform.tf` or the `._main.tf` files macOS can leave behind) are ignored during the scan, as Terraform and OpenTofu do.
 
+All `.tf` and `.tf.json` files of the working directory are read, including a `main.tf` and a `main.tf.json` with the same base name. For OpenTofu, `.tofu` and `.tofu.json` files are read too and, as in OpenTofu, `main.tofu` replaces `main.tf` and `main.tofu.json` replaces `main.tf.json` (but `main.tofu` does not hide `main.tf.json`).
+
 Currently the format for [Terraform required_version](https://developer.hashicorp.com/terraform/language/block/terraform#required_version) and [OpenTofu required_version](https://opentofu.org/docs/language/settings#specifying-a-required-opentofu-version) are very similar, however this may change over time, always refer to docs for the latest format specification.
 
 example:
