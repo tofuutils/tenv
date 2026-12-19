@@ -127,3 +127,26 @@ func TestCopy(t *testing.T) {
 		}
 	})
 }
+
+type zeroReader struct{}
+
+func (zeroReader) Read(p []byte) (int, error) {
+	for i := range p {
+		p[i] = 0
+	}
+
+	return len(p), nil
+}
+
+func TestCopyTooBig(t *testing.T) {
+	if testing.Short() {
+		t.Skip("skipping: writes 200MB to a temp file")
+	}
+
+	dest := filepath.Join(t.TempDir(), "big.bin")
+
+	err := Copy(dest, zeroReader{}, 0o644)
+	if !errors.Is(err, errFileTooBig) {
+		t.Errorf("Copy() error = %v, want %v", err, errFileTooBig)
+	}
+}

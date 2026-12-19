@@ -35,14 +35,11 @@ func Copy(destPath string, reader io.Reader, perm os.FileMode) error {
 	}
 	defer destFile.Close()
 
-	switch n, err := io.CopyN(destFile, reader, copyAllowedSize); {
-	case err != nil:
+	if _, err := io.CopyN(destFile, reader, copyAllowedSize); err != nil {
 		return FilterEOF(err)
-	case n == copyAllowedSize:
-		return errFileTooBig
-	default:
-		return nil
 	}
+
+	return errFileTooBig
 }
 
 func FilterEOF(err error) error {
