@@ -1154,7 +1154,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 <details markdown="1"><summary><b>TFENV_LIST_MODE</b></summary><br>
 
-String (the default depend on TFENV_LIST_URL, without change on it, it is "mirror" else it is "html")
+String (the default depend on TFENV_LIST_URL, without change on it, it is "api" else it is "html")
 
 - "api" list mode retrieve information of Terraform releases from [Hashicorp Release API](https://releases.hashicorp.com/docs/api/v1) (TFENV_LIST_URL must comply with it).
 - "html" list mode extract information of Terraform releases from parsing an html page in TFENV_LIST_URL.
@@ -1267,7 +1267,7 @@ is 1.7.2. You can update by downloading from https://www.terraform.io/downloads.
 
 <details markdown="1"><summary><b>TG_INSTALL_MODE</b></summary><br>
 
-String (the default depend on TG_REMOTE, without change on it, it is "mirror" else it is "direct")
+String (the default depend on TG_REMOTE, without change on it, it is "api" else it is "direct")
 
 - "api" install mode retrieve download url of Terragrunt from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TG_REMOTE must comply with it).
 - "direct" install mode generate download url of Terragrunt based on TG_REMOTE.
@@ -1279,7 +1279,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 <details markdown="1"><summary><b>TG_LIST_MODE</b></summary><br>
 
-String (the default depend on TG_LIST_URL, without change on it, it is "mirror" else it is "html")
+String (the default depend on TG_LIST_URL, without change on it, it is "api" else it is "html")
 
 - "api" list mode retrieve information of Terragrunt releases from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TG_LIST_URL must comply with it).
 - "html" list mode extract information of Terragrunt releases from parsing an html page in TG_LIST_URL.
@@ -1380,7 +1380,7 @@ terragrunt version v0.54.1
 
 <details markdown="1"><summary><b>TM_INSTALL_MODE</b></summary><br>
 
-String (the default depend on TM_REMOTE, without change on it, it is "mirror" else it is "direct")
+String (the default depend on TM_REMOTE, without change on it, it is "api" else it is "direct")
 
 - "api" install mode retrieve download url of Terramate from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TM_REMOTE must comply with it).
 - "direct" install mode generate download url of Terramate based on TM_REMOTE.
@@ -1392,7 +1392,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 <details markdown="1"><summary><b>TM_LIST_MODE</b></summary><br>
 
-String (the default depend on TM_LIST_URL, without change on it, it is "mirror" else it is "html")
+String (the default depend on TM_LIST_URL, without change on it, it is "api" else it is "html")
 
 - "api" list mode retrieve information of Terramate releases from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TM_LIST_URL must comply with it).
 - "html" list mode extract information of Terramate releases from parsing an html page in TM_LIST_URL.
@@ -1493,7 +1493,7 @@ $ TM_VERSION=0.12.0 terramate version
 
 <details markdown="1"><summary><b>ATMOS_INSTALL_MODE</b></summary><br>
 
-String (the default depend on ATMOS_REMOTE, without change on it, it is "mirror" else it is "direct")
+String (the default depend on ATMOS_REMOTE, without change on it, it is "api" else it is "direct")
 
 - "api" install mode retrieve download url of Atmos from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (ATMOS_REMOTE must comply with it).
 - "direct" install mode generate download url of Atmos based on ATMOS_REMOTE.
@@ -1505,7 +1505,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 <details markdown="1"><summary><b>ATMOS_LIST_MODE</b></summary><br>
 
-String (the default depend on ATMOS_LIST_URL, without change on it, it is "mirror" else it is "html")
+String (the default depend on ATMOS_LIST_URL, without change on it, it is "api" else it is "html")
 
 - "api" list mode retrieve information of Atmos releases from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (ATMOS_LIST_URL must comply with it).
 - "html" list mode extract information of Atmos releases from parsing an html page in ATMOS_LIST_URL.
