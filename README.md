@@ -973,7 +973,7 @@ String (the default depend on TOFUENV_LIST_URL, without change on it, it is "mir
 - "html" list mode extract information of OpenTofu releases from parsing an html page at TOFUENV_LIST_URL.
 - "mirror" list mode retrieve information of OpenTofu releases at TOFUENV_LIST_URL as [TofuDL Mirroring format](https://get.opentofu.org/tofu/api.json)
 
-With `mirror`, listing fetches `https://get.opentofu.org/tofu/api.json` only when `TOFUENV_LIST_URL` is unset and `TOFUENV_REMOTE` is the default GitHub releases URL (or unset). Otherwise, mirror listing fetches `TOFUENV_LIST_URL` (falling back to `TOFUENV_REMOTE`) as JSON.
+With `mirror`, listing fetches `https://get.opentofu.org/tofu/api.json` when the resolved list URL (`TOFUENV_LIST_URL`, falling back to `TOFUENV_REMOTE`) equals the default GitHub releases API URL; otherwise it fetches the resolved list URL as JSON.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -982,7 +982,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 <details markdown="1"><summary><b>TOFUENV_LIST_URL</b></summary><br>
 
-String (Default: copy TOFUENV_REMOTE, default is "https://get.opentofu.org/tofu/api.json" when TOFUENV_LIST_MODE is "mirror")
+String (Default: copy TOFUENV_REMOTE; when mirror mode lists against the default GitHub releases URL, listing resolves to https://get.opentofu.org/tofu/api.json)
 
 Allow to override the remote url only for the releases listing.
 
