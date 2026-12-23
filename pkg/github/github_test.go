@@ -55,7 +55,7 @@ func TestExtractAssets(t *testing.T) {
 
 		assets := map[string]string{}
 		searchedAssetNames := map[string]struct{}{"tofu_1.6.0_386.deb": {}, "tofu_1.6.0_amd64.apk.gpgsig": {}}
-		err = extractAssets(assets, searchedAssetNames, 2, []any{})
+		err := extractAssets(assets, searchedAssetNames, 2, []any{})
 		if err == nil {
 			t.Error("Should fail on empty data")
 		} else if !errors.Is(err, apimsg.ErrAsset) {
@@ -68,7 +68,7 @@ func TestExtractAssets(t *testing.T) {
 
 		assets := map[string]string{}
 		searchedAssetNames := map[string]struct{}{"tofu_1.6.0_386.deb": {}, "any_name.zip": {}}
-		err = extractAssets(assets, searchedAssetNames, 2, assetsValue)
+		err := extractAssets(assets, searchedAssetNames, 2, assetsValue)
 		if err == nil {
 			t.Error("Should fail on non exiting fileName")
 		} else if !errors.Is(err, errContinue) {
@@ -81,7 +81,7 @@ func TestExtractAssets(t *testing.T) {
 
 		assets := map[string]string{}
 		searchedAssetNames := map[string]struct{}{"tofu_1.6.0_386.deb": {}, "tofu_1.6.0_amd64.apk.gpgsig": {}}
-		err = extractAssets(assets, searchedAssetNames, 2, assetsValue)
+		err := extractAssets(assets, searchedAssetNames, 2, assetsValue)
 		if err != nil {
 			t.Fatal("Unexpected extract error : ", err)
 		}
@@ -126,7 +126,7 @@ func TestExtractReleases(t *testing.T) {
 		t.Parallel()
 
 		var releases []string
-		releases, err = extractReleases(releases, releasesValue)
+		releases, err := extractReleases(releases, releasesValue)
 		if err == nil {
 			t.Fatal("Should return a errContinue marker")
 		} else if !errors.Is(err, errContinue) {

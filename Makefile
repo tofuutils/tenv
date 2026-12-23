@@ -35,6 +35,7 @@ build: get fmt ## Build service binary.
 	go build -o ./build/tenv ./cmd/tenv
 	go build -o ./build/tofu ./cmd/tofu
 	go build -o ./build/terraform ./cmd/terraform
+	go build -o ./build/tf ./cmd/tf
 	go build -o ./build/terragrunt ./cmd/terragrunt
 	go build -o ./build/terramate ./cmd/terramate
 	go build -o ./build/atmos ./cmd/atmos
@@ -57,4 +58,4 @@ e2e_test: build ## Run e2e Go tests
 
 ##@ Clean
 clean:
-	rm -f ./build
+	rm -rf ./build
