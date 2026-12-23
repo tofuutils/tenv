@@ -93,12 +93,16 @@ func TestBytesHTTPStatus(t *testing.T) {
 		t.Error("Unexpected result, get :", string(data))
 	}
 
-	data, err = download.Bytes(t.Context(), server.URL+"/missing", download.NoDisplay, download.NoCheck)
+	data, err = download.Bytes(t.Context(), server.URL+"/missing?token=secret", download.NoDisplay, download.NoCheck)
 	if err == nil {
 		t.Fatal("Should fail on a missing file, get :", string(data))
 	}
 
 	if message := err.Error(); !strings.Contains(message, server.URL+"/missing") || !strings.Contains(message, "404 Not Found") {
 		t.Error("Error should contain the url and the status, get :", message)
+	}
+
+	if message := err.Error(); strings.Contains(message, "secret") {
+		t.Error("Error should not contain the query, get :", message)
 	}
 }

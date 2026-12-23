@@ -68,7 +68,11 @@ func Bytes(ctx context.Context, url string, display func(string), checker Respon
 	}
 
 	if response.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("unexpected HTTP status for %s : %s", request.URL.Redacted(), response.Status)
+		// the query can hold a token
+		displayURL := *request.URL
+		displayURL.RawQuery = ""
+
+		return nil, fmt.Errorf("unexpected HTTP status for %s : %s", displayURL.Redacted(), response.Status)
 	}
 
 	return io.ReadAll(response.Body)
