@@ -34,6 +34,8 @@ type errReader struct{ err error }
 func (r errReader) Read([]byte) (int, error) { return 0, r.err }
 
 func TestFilterEOF(t *testing.T) {
+	t.Parallel()
+
 	otherErr := errors.New("boom")
 
 	tests := []struct {
@@ -48,18 +50,24 @@ func TestFilterEOF(t *testing.T) {
 		{"unexpected EOF is kept", io.ErrUnexpectedEOF, io.ErrUnexpectedEOF},
 	}
 
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			got := FilterEOF(tt.err)
-			if !errors.Is(got, tt.wantErr) {
-				t.Errorf("FilterEOF() = %v, want %v", got, tt.wantErr)
+	for _, testCase := range tests {
+		t.Run(testCase.name, func(t *testing.T) {
+			t.Parallel()
+
+			got := FilterEOF(testCase.err)
+			if !errors.Is(got, testCase.wantErr) {
+				t.Errorf("FilterEOF() = %v, want %v", got, testCase.wantErr)
 			}
 		})
 	}
 }
 
 func TestCopy(t *testing.T) {
+	t.Parallel()
+
 	t.Run("copies content", func(t *testing.T) {
+		t.Parallel()
+
 		dest := filepath.Join(t.TempDir(), "out.txt")
 
 		if err := Copy(dest, strings.NewReader("hello tenv"), 0o644); err != nil {
@@ -76,6 +84,8 @@ func TestCopy(t *testing.T) {
 	})
 
 	t.Run("empty reader creates empty file", func(t *testing.T) {
+		t.Parallel()
+
 		dest := filepath.Join(t.TempDir(), "empty.txt")
 
 		if err := Copy(dest, strings.NewReader(""), 0o644); err != nil {
@@ -92,8 +102,10 @@ func TestCopy(t *testing.T) {
 	})
 
 	t.Run("fails if destination already exists", func(t *testing.T) {
+		t.Parallel()
+
 		dest := filepath.Join(t.TempDir(), "out.txt")
-		if err := os.WriteFile(dest, []byte("old"), 0o644); err != nil {
+		if err := os.WriteFile(dest, []byte("old"), 0o600); err != nil {
 			t.Fatal(err)
 		}
 
@@ -109,6 +121,8 @@ func TestCopy(t *testing.T) {
 	})
 
 	t.Run("fails if parent directory is missing", func(t *testing.T) {
+		t.Parallel()
+
 		dest := filepath.Join(t.TempDir(), "missing", "out.txt")
 
 		err := Copy(dest, strings.NewReader("data"), 0o644)
@@ -118,6 +132,8 @@ func TestCopy(t *testing.T) {
 	})
 
 	t.Run("returns reader error", func(t *testing.T) {
+		t.Parallel()
+
 		dest := filepath.Join(t.TempDir(), "out.txt")
 		wantErr := errors.New("read failed")
 
@@ -139,6 +155,8 @@ func (zeroReader) Read(p []byte) (int, error) {
 }
 
 func TestCopyTooBig(t *testing.T) {
+	t.Parallel()
+
 	if testing.Short() {
 		t.Skip("skipping: writes 200MB to a temp file")
 	}
