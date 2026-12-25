@@ -1,0 +1,3 @@
+```release-note:bug
+Remove the install lock file when tenv receives SIGTERM, so later installs do not wait for it forever
+```
