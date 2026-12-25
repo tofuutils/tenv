@@ -112,7 +112,7 @@ func TestCleanAndExitOnSigterm(t *testing.T) {
 	}
 
 	lockDir := t.TempDir()
-	cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestCleanAndExitOnSigterm$")
+	cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestCleanAndExitOnSigterm$") //nolint:gosec // runs this test binary again
 	cmd.Env = append(os.Environ(), dirEnvName+"="+lockDir)
 
 	var exitErr *exec.ExitError
