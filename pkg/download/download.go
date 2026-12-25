@@ -21,6 +21,7 @@ package download
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/url"
@@ -64,6 +65,14 @@ func Bytes(ctx context.Context, url string, display func(string), checker Respon
 
 	if err = checker(response); err != nil {
 		return nil, err
+	}
+
+	if response.StatusCode != http.StatusOK {
+		// the query can hold a token
+		displayURL := *request.URL
+		displayURL.RawQuery = ""
+
+		return nil, fmt.Errorf("unexpected HTTP status for %s : %s", displayURL.Redacted(), response.Status)
 	}
 
 	return io.ReadAll(response.Body)
