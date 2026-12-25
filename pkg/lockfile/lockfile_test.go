@@ -20,9 +20,14 @@ package lockfile_test
 
 import (
 	_ "embed"
+	"errors"
+	"io/fs"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"runtime"
 	"slices"
+	"syscall"
 	"testing"
 	"time"
 
@@ -78,6 +83,44 @@ func TestParallelWriteRead(t *testing.T) {
 
 	if !slices.Equal(res1, data1) || !slices.Equal(res2, data2) || !slices.Equal(res3, data3) {
 		t.Error("Read data does not match written data")
+	}
+}
+
+func TestCleanAndExitOnSigterm(t *testing.T) {
+	t.Parallel()
+
+	const dirEnvName = "TENV_TEST_LOCK_DIR"
+
+	// the signal handler calls os.Exit, so it runs in a child process
+	if lockDir := os.Getenv(dirEnvName); lockDir != "" {
+		lockfile.CleanAndExitOnInterrupt(lockfile.WriteWithCustomLockPath(lockDir, "Terraform", loghelper.InertDisplayer))
+
+		self, err := os.FindProcess(os.Getpid())
+		if err == nil {
+			err = self.Signal(syscall.SIGTERM)
+		}
+		if err != nil {
+			t.Fatal("Unexpected error :", err)
+		}
+		time.Sleep(10 * time.Second)
+
+		return
+	}
+
+	if runtime.GOOS == "windows" {
+		t.Skip("SIGTERM can not be sent on Windows")
+	}
+
+	lockDir := t.TempDir()
+	cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestCleanAndExitOnSigterm$")
+	cmd.Env = append(os.Environ(), dirEnvName+"="+lockDir)
+
+	var exitErr *exec.ExitError
+	if err := cmd.Run(); !errors.As(err, &exitErr) || exitErr.ExitCode() != 1 {
+		t.Error("Expected exit code 1, got :", err)
+	}
+	if _, err := os.Stat(filepath.Join(lockDir, "Terraform.lock")); !errors.Is(err, fs.ErrNotExist) {
+		t.Error("Lock file left behind :", err)
 	}
 }
 

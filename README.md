@@ -1995,7 +1995,7 @@ $ tenv tofu install 1.6.0 & tenv tofu install 1.6.1
 - **Read-only operations** (`list`, `list-remote`, `detect`) don't need locks
 - **Batch operations** (`InstallMultiple` API) use a single lock for the entire batch
 - Locks are automatically cleaned up when operations finish (success or failure)
-- Interrupt signals (Ctrl+C) properly release locks to prevent deadlocks
+- Interrupt signals (Ctrl+C) and `SIGTERM` properly release locks to prevent deadlocks
 
 </details>
 

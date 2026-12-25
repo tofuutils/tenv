@@ -23,6 +23,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"sync"
+	"syscall"
 	"time"
 
 	"github.com/hashicorp/go-hclog"
@@ -75,7 +76,7 @@ func CleanAndExitOnInterrupt(clean func()) func() {
 	signalChan := make(chan os.Signal, 1)
 	endChan := make(chan struct{})
 	go listenToClean(signalChan, endChan, clean)
-	signal.Notify(signalChan, os.Interrupt)
+	signal.Notify(signalChan, os.Interrupt, syscall.SIGTERM)
 
 	return sync.OnceFunc(func() {
 		endChan <- struct{}{}
