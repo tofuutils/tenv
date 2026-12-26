@@ -1886,7 +1886,7 @@ With `list_mode` set to "html", **tenv** change the fetching of all releases inf
 
 `list_url` allows to override the remote url only for the releases listing (overridden by `<TOOL>_LIST_URL` env var).
 
-`old_base_url` and `new_base_url` are used as url rewrite rule (if an url start with the prefix, it will be changed to use the new base url).
+`old_base_url` and `new_base_url` are used as url rewrite rule (if an url has the same scheme, credentials and host as the old base url, and a path under its path, it will be changed to use the new base url). An old base url without host, like `https://`, matches any host and the host is added to the path of the new base url. The query string of the original url is kept, and replaces the one of the new base url. An old base url must end on a full path segment (`https://example.com/org` does not match `https://example.com/organization`), and can not have a query string or a fragment.
 
 If `old_base_url` and `new_base_url` are empty, **tenv** try to guess right behaviour based on previous fields.
 

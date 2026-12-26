@@ -21,6 +21,7 @@ package download_test
 import (
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 
@@ -104,5 +105,127 @@ func TestBytesHTTPStatus(t *testing.T) {
 
 	if message := err.Error(); strings.Contains(message, "secret") {
 		t.Error("Error should not contain the query, get :", message)
+	}
+}
+
+func TestURLTransformerCases(t *testing.T) {
+	t.Parallel()
+
+	const (
+		githubURL = "https://github.com"
+		mirrorURL = "https://mirror.internal/github"
+	)
+
+	tests := []struct {
+		name     string
+		prevBase string
+		base     string
+		value    string
+		want     string
+	}{
+		{name: "query kept", prevBase: githubURL, base: mirrorURL, value: "https://github.com/a/b.zip?token=a%2Fb&x=1", want: "https://mirror.internal/github/a/b.zip?token=a%2Fb&x=1"},
+		{name: "query of new base kept", prevBase: githubURL, base: mirrorURL + "?key=1", value: "https://github.com/a/b.zip", want: "https://mirror.internal/github/a/b.zip?key=1"},
+		{name: "query of value wins", prevBase: githubURL, base: mirrorURL + "?key=1", value: "https://github.com/a/b.zip?token=x", want: "https://mirror.internal/github/a/b.zip?token=x"},
+		{name: "fragment kept", prevBase: githubURL, base: mirrorURL, value: "https://github.com/a/b.zip#part", want: "https://mirror.internal/github/a/b.zip#part"},
+		{name: "escaped path kept", prevBase: githubURL, base: mirrorURL, value: "https://github.com/a%2Fb/c%20d.zip", want: "https://mirror.internal/github/a%2Fb/c%20d.zip"},
+		{name: "host case ignored", prevBase: "https://GitHub.com", base: mirrorURL, value: "https://github.com/a/b.zip", want: "https://mirror.internal/github/a/b.zip"},
+		{name: "path prefix", prevBase: "https://github.com/org/", base: mirrorURL, value: "https://github.com/org/b.zip", want: "https://mirror.internal/github/b.zip"},
+		{name: "any host", prevBase: "https://", base: mirrorURL, value: "https://github.com/a/b.zip?token=x", want: "https://mirror.internal/github/github.com/a/b.zip?token=x"},
+		{name: "any host with port", prevBase: "https://", base: mirrorURL, value: "https://github.com:8443/a/b.zip", want: "https://mirror.internal/github/github.com:8443/a/b.zip"},
+		{name: "any host other scheme", prevBase: "https://", base: mirrorURL, value: "http://github.com/a/b.zip", want: "http://github.com/a/b.zip"},
+		{name: "any host with user", prevBase: "https://", base: mirrorURL, value: githubWithUser("secret") + "/a/b.zip", want: "https://mirror.internal/github/github.com/a/b.zip"},
+		{name: "same user", prevBase: githubWithUser("secret"), base: mirrorURL, value: githubWithUser("secret") + "/a/b.zip", want: "https://mirror.internal/github/a/b.zip"},
+		{name: "user only in value", prevBase: githubURL, base: mirrorURL, value: githubWithUser("secret") + "/a/b.zip", want: githubWithUser("secret") + "/a/b.zip"},
+		{name: "user only in previous base", prevBase: githubWithUser("secret"), base: mirrorURL, value: "https://github.com/a/b.zip", want: "https://github.com/a/b.zip"},
+		{name: "other password", prevBase: githubWithUser("secret"), base: mirrorURL, value: githubWithUser("other") + "/a/b.zip", want: githubWithUser("other") + "/a/b.zip"},
+		{name: "longer host", prevBase: githubURL, base: mirrorURL, value: "https://github.com.example.org/a/b.zip", want: "https://github.com.example.org/a/b.zip"},
+		{name: "other port", prevBase: githubURL, base: mirrorURL, value: "https://github.com:8443/a/b.zip", want: "https://github.com:8443/a/b.zip"},
+		{name: "other scheme", prevBase: githubURL, base: mirrorURL, value: "http://github.com/a/b.zip", want: "http://github.com/a/b.zip"},
+		{name: "longer path segment", prevBase: "https://github.com/org", base: mirrorURL, value: "https://github.com/organization/b.zip", want: "https://github.com/organization/b.zip"},
+		{name: "empty previous base", prevBase: "", base: mirrorURL, value: "https://github.com/a/b.zip", want: "https://github.com/a/b.zip"},
+		{name: "empty new base", prevBase: githubURL, base: "", value: "https://github.com/a/b.zip", want: "https://github.com/a/b.zip"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			t.Parallel()
+
+			got, err := download.NewURLTransformer(test.prevBase, test.base)(test.value)
+			if err != nil {
+				t.Fatal("Unexpected error :", err)
+			}
+
+			if got != test.want {
+				t.Errorf("Unexpected result, get : %s, want : %s", got, test.want)
+			}
+		})
+	}
+}
+
+func TestURLTransformerInvalid(t *testing.T) {
+	t.Parallel()
+
+	const (
+		validURL   = "https://github.com"
+		invalidURL = "https://github.com/%zz"
+	)
+
+	tests := []struct {
+		name     string
+		prevBase string
+		base     string
+		value    string
+		want     string
+	}{
+		{name: "previous base", prevBase: invalidURL, base: validURL, value: validURL, want: "invalid old base url"},
+		{name: "previous base without slashes", prevBase: "https:github.com", base: validURL, value: validURL, want: "invalid old base url"},
+		{name: "previous base with query", prevBase: validURL + "/get?file=", base: validURL, value: validURL, want: "must not contain a query string"},
+		{name: "previous base with fragment", prevBase: validURL + "#part", base: validURL, value: validURL, want: "must not contain a query string"},
+		{name: "new base", prevBase: validURL, base: invalidURL, value: validURL, want: "invalid new base url"},
+		{name: "new base without slashes", prevBase: validURL, base: "localhost:8080", value: validURL, want: "invalid new base url"},
+		{name: "new base without match", prevBase: validURL, base: invalidURL, value: "https://example.org", want: "invalid new base url"},
+		{name: "value", prevBase: validURL, base: validURL, value: invalidURL, want: "invalid URL escape"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			t.Parallel()
+
+			got, err := download.NewURLTransformer(test.prevBase, test.base)(test.value)
+			if err == nil {
+				t.Fatal("Expected an error, get :", got)
+			}
+
+			if !strings.Contains(err.Error(), test.want) {
+				t.Errorf("Unexpected error, get : %v, want : %s", err, test.want)
+			}
+		})
+	}
+}
+
+func githubWithUser(password string) string {
+	githubURL := url.URL{Scheme: "https", User: url.UserPassword("ci", password), Host: "github.com"}
+
+	return githubURL.String()
+}
+
+func TestURLTransformerHidesPassword(t *testing.T) {
+	t.Parallel()
+
+	const validURL = "https://github.com"
+
+	invalidURL := githubWithUser("secret") + "/%zz"
+	for _, transformer := range []download.URLTransformer{
+		download.NewURLTransformer(invalidURL, validURL),
+		download.NewURLTransformer(validURL, invalidURL),
+	} {
+		_, err := transformer(validURL)
+		if err == nil {
+			t.Fatal("Expected an error")
+		}
+
+		if strings.Contains(err.Error(), "secret") {
+			t.Error("Password found in error :", err)
+		}
 	}
 }
