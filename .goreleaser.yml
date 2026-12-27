@@ -289,6 +289,9 @@ docker_signs:
       - COSIGN_EXPERIMENTAL=1
     args:
       - "sign"
+      # cosign v3 defaults: keep the v2 image signature format
+      - "--use-signing-config=false"
+      - "--new-bundle-format=false"
       - "--oidc-issuer=https://token.actions.githubusercontent.com"
       - "${artifact}@${digest}"
       - "--yes"
@@ -303,6 +306,9 @@ signs:
     certificate: "${artifact}.pem"
     args:
       - "sign-blob"
+      # cosign v3 defaults: keep the .sig and .pem files that README verification uses
+      - "--use-signing-config=false"
+      - "--new-bundle-format=false"
       - "--oidc-issuer=https://token.actions.githubusercontent.com"
       - "--output-certificate=${certificate}"
       - "--output-signature=${signature}"
