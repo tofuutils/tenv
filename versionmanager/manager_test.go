@@ -135,3 +135,26 @@ func TestUninstallMultiplePropagatesRemoveError(t *testing.T) {
 		t.Fatal("expected error when os.RemoveAll fails, got nil")
 	}
 }
+
+func TestUninstallMultipleRejectsBatchWithInvalidEntryWithoutPartialDelete(t *testing.T) {
+	t.Parallel()
+
+	vm, rootPath := newTestVersionManager(t, "OpenTofu")
+	installedDir := filepath.Join(rootPath, "OpenTofu", "1.8.0")
+	siblingDir := filepath.Join(rootPath, "Terraform", "1.9.0")
+	for _, dir := range []string{installedDir, siblingDir} {
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			t.Fatalf("failed to create directory %s: %v", dir, err)
+		}
+	}
+
+	if err := vm.UninstallMultiple([]string{"1.8.0", "../Terraform"}); err == nil {
+		t.Fatal("expected error for batch containing path traversal, got nil")
+	}
+
+	for _, dir := range []string{installedDir, siblingDir} {
+		if _, err := os.Stat(dir); err != nil {
+			t.Fatalf("expected %s to remain untouched, stat err: %v", dir, err)
+		}
+	}
+}
