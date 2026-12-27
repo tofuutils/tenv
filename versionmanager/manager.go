@@ -21,6 +21,7 @@ package versionmanager
 import (
 	"context"
 	"errors"
+	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -46,6 +47,8 @@ import (
 
 var (
 	errEmptyVersion        = errors.New("empty version")
+	errInvalidTargetPath   = errors.New("invalid target path")
+	errInvalidVersion      = errors.New("invalid version")
 	errNoCompatible        = errors.New("no compatible version found")
 	ErrNoCompatibleLocally = errors.New("no compatible version found locally")
 	ErrNoVersionFilesFound = errors.New("no version files found")
@@ -344,9 +347,8 @@ func (m VersionManager) Uninstall(requestedVersion string) error {
 
 	if versionfinder.IsValid(requestedVersion) {
 		cleanedVersion := versionfinder.Clean(requestedVersion)
-		m.uninstallSpecificVersion(installPath, cleanedVersion)
 
-		return nil
+		return m.uninstallSpecificVersion(installPath, cleanedVersion)
 	}
 
 	versions, err := m.innerListLocal(installPath, true)
@@ -381,7 +383,9 @@ func (m VersionManager) Uninstall(requestedVersion string) error {
 	}
 
 	for _, version := range selected {
-		m.uninstallSpecificVersion(installPath, version)
+		if err = m.uninstallSpecificVersion(installPath, version); err != nil {
+			return err
+		}
 	}
 
 	return nil
@@ -393,13 +397,23 @@ func (m VersionManager) UninstallMultiple(versions []string) error {
 		return err
 	}
 
+	for _, version := range versions {
+		if _, _, err = resolveUninstallTargetPath(installPath, version); err != nil {
+			m.Conf.Displayer.Display(err.Error())
+
+			return err
+		}
+	}
+
 	deleteLock := lockfile.WriteWithCustomLockPath(m.Conf.LockPath, m.FolderName, m.Conf.Displayer)
 	disableExit := lockfile.CleanAndExitOnInterrupt(deleteLock)
 	defer disableExit()
 	defer deleteLock()
 
 	for _, version := range versions {
-		m.uninstallSpecificVersion(installPath, version)
+		if err = m.uninstallSpecificVersion(installPath, version); err != nil {
+			return err
+		}
 	}
 
 	return nil
@@ -550,20 +564,44 @@ func (m VersionManager) searchInstallRemote(ctx context.Context, predicateInfo t
 	return "", errNoCompatible
 }
 
-func (m VersionManager) uninstallSpecificVersion(installPath string, version string) {
+func resolveUninstallTargetPath(installPath string, version string) (string, string, error) {
 	if version == "" {
-		m.Conf.Displayer.Display(errEmptyVersion.Error())
-
-		return
+		return "", "", errEmptyVersion
 	}
 
-	targetPath := filepath.Join(installPath, version)
-	err := os.RemoveAll(targetPath)
-	if err == nil {
-		m.Conf.Displayer.Display(loghelper.Concat("Uninstallation of ", m.FolderName, " ", version, " successful (directory ", targetPath, " removed)"))
-	} else {
-		m.Conf.Displayer.Display(loghelper.Concat("Uninstallation of ", m.FolderName, " ", version, " failed with error : ", err.Error()))
+	if !versionfinder.IsValid(version) {
+		return "", "", fmt.Errorf("%w: %s", errInvalidVersion, version)
 	}
+
+	cleanedVersion := versionfinder.Clean(version)
+	cleanInstallPath := filepath.Clean(installPath)
+	targetPath := filepath.Join(cleanInstallPath, cleanedVersion)
+
+	rel, err := filepath.Rel(cleanInstallPath, targetPath)
+	if err != nil || rel == "." || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) || filepath.IsAbs(rel) {
+		return "", "", errInvalidTargetPath
+	}
+
+	return cleanedVersion, targetPath, nil
+}
+
+func (m VersionManager) uninstallSpecificVersion(installPath string, version string) error {
+	cleanedVersion, targetPath, err := resolveUninstallTargetPath(installPath, version)
+	if err != nil {
+		m.Conf.Displayer.Display(err.Error())
+
+		return err
+	}
+
+	if err = os.RemoveAll(targetPath); err != nil {
+		m.Conf.Displayer.Display(loghelper.Concat("Uninstallation of ", m.FolderName, " ", cleanedVersion, " failed with error : ", err.Error()))
+
+		return err
+	}
+
+	m.Conf.Displayer.Display(loghelper.Concat("Uninstallation of ", m.FolderName, " ", cleanedVersion, " successful (directory ", targetPath, " removed)"))
+
+	return nil
 }
 
 func removeFile(filePath string, conf *config.Config) error {
