@@ -29,7 +29,7 @@ import (
 	"github.com/tofuutils/tenv/v4/versionmanager"
 )
 
-func newTestVersionManager(t *testing.T, folderName string) (versionmanager.VersionManager, string) {
+func newTestVersionManager(t *testing.T) (versionmanager.VersionManager, string) {
 	t.Helper()
 
 	rootPath := t.TempDir()
@@ -39,7 +39,7 @@ func newTestVersionManager(t *testing.T, folderName string) (versionmanager.Vers
 		RootPath:  rootPath,
 	}
 
-	return versionmanager.Make(conf, "TOFU", folderName, nil, nil, nil), rootPath
+	return versionmanager.Make(conf, "TOFU", "OpenTofu", nil, nil, nil), rootPath
 }
 
 func TestUninstallMultipleRejectsPathTraversalAndInvalidVersions(t *testing.T) {
@@ -58,22 +58,22 @@ func TestUninstallMultipleRejectsPathTraversalAndInvalidVersions(t *testing.T) {
 		{name: "non-version string", version: "not-a-version"},
 	}
 
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
 			t.Parallel()
 
-			vm, rootPath := newTestVersionManager(t, "OpenTofu")
+			manager, rootPath := newTestVersionManager(t)
 			siblingDir := filepath.Join(rootPath, "Terraform", "1.9.0")
 			if err := os.MkdirAll(siblingDir, 0o755); err != nil {
 				t.Fatalf("failed to create sibling directory: %v", err)
 			}
 
-			if err := vm.UninstallMultiple([]string{tc.version}); err == nil {
-				t.Fatalf("expected error for version %q, got nil", tc.version)
+			if err := manager.UninstallMultiple([]string{testCase.version}); err == nil {
+				t.Fatalf("expected error for version %q, got nil", testCase.version)
 			}
 
 			if _, err := os.Stat(siblingDir); err != nil {
-				t.Fatalf("sibling directory should still exist after rejected uninstall of %q: %v", tc.version, err)
+				t.Fatalf("sibling directory should still exist after rejected uninstall of %q: %v", testCase.version, err)
 			}
 		})
 	}
@@ -82,7 +82,7 @@ func TestUninstallMultipleRejectsPathTraversalAndInvalidVersions(t *testing.T) {
 func TestUninstallMultipleValidAndCleanedVersions(t *testing.T) {
 	t.Parallel()
 
-	vm, rootPath := newTestVersionManager(t, "OpenTofu")
+	manager, rootPath := newTestVersionManager(t)
 	v1Dir := filepath.Join(rootPath, "OpenTofu", "1.8.0")
 	v2Dir := filepath.Join(rootPath, "OpenTofu", "1.9.0")
 	for _, dir := range []string{v1Dir, v2Dir} {
@@ -91,7 +91,7 @@ func TestUninstallMultipleValidAndCleanedVersions(t *testing.T) {
 		}
 	}
 
-	if err := vm.UninstallMultiple([]string{"v1.8.0", "1.9.0"}); err != nil {
+	if err := manager.UninstallMultiple([]string{"v1.8.0", "1.9.0"}); err != nil {
 		t.Fatalf("expected nil error, got: %v", err)
 	}
 
@@ -105,7 +105,7 @@ func TestUninstallMultipleValidAndCleanedVersions(t *testing.T) {
 func TestUninstallMultiplePropagatesRemoveError(t *testing.T) {
 	t.Parallel()
 
-	vm, rootPath := newTestVersionManager(t, "OpenTofu")
+	manager, rootPath := newTestVersionManager(t)
 	installPath := filepath.Join(rootPath, "OpenTofu")
 	versionDir := filepath.Join(installPath, "1.8.0")
 	if err := os.MkdirAll(versionDir, 0o755); err != nil {
@@ -131,7 +131,7 @@ func TestUninstallMultiplePropagatesRemoveError(t *testing.T) {
 		})
 	}
 
-	if err = vm.UninstallMultiple([]string{"1.8.0"}); err == nil {
+	if err = manager.UninstallMultiple([]string{"1.8.0"}); err == nil {
 		t.Fatal("expected error when os.RemoveAll fails, got nil")
 	}
 }
@@ -139,7 +139,7 @@ func TestUninstallMultiplePropagatesRemoveError(t *testing.T) {
 func TestUninstallMultipleRejectsBatchWithInvalidEntryWithoutPartialDelete(t *testing.T) {
 	t.Parallel()
 
-	vm, rootPath := newTestVersionManager(t, "OpenTofu")
+	manager, rootPath := newTestVersionManager(t)
 	installedDir := filepath.Join(rootPath, "OpenTofu", "1.8.0")
 	siblingDir := filepath.Join(rootPath, "Terraform", "1.9.0")
 	for _, dir := range []string{installedDir, siblingDir} {
@@ -148,7 +148,7 @@ func TestUninstallMultipleRejectsBatchWithInvalidEntryWithoutPartialDelete(t *te
 		}
 	}
 
-	if err := vm.UninstallMultiple([]string{"1.8.0", "../Terraform"}); err == nil {
+	if err := manager.UninstallMultiple([]string{"1.8.0", "../Terraform"}); err == nil {
 		t.Fatal("expected error for batch containing path traversal, got nil")
 	}
 
