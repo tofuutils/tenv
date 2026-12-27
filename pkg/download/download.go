@@ -33,6 +33,7 @@ var (
 	errOldBaseURL      = errors.New("invalid old base url")
 	errOldBaseURLQuery = errors.New("old base url must not contain a query string or a fragment")
 	errNewBaseURL      = errors.New("invalid new base url")
+	errDownloadURL     = errors.New("invalid download url")
 )
 
 type RequestOption = func(*http.Request)
@@ -112,7 +113,7 @@ func NewURLTransformer(prevBaseURL string, baseURL string) URLTransformer {
 		return failTransform(errOldBaseURL)
 	}
 
-	if prevBase.RawQuery != "" || prevBase.Fragment != "" {
+	if strings.ContainsAny(prevBaseURL, "?#") {
 		return failTransform(errOldBaseURLQuery)
 	}
 
@@ -124,7 +125,7 @@ func NewURLTransformer(prevBaseURL string, baseURL string) URLTransformer {
 	return func(urlValue string) (string, error) {
 		parsed, err := url.Parse(urlValue)
 		if err != nil {
-			return "", err
+			return "", errDownloadURL
 		}
 
 		subPath, ok := cutBase(parsed, prevBase)
@@ -164,7 +165,7 @@ func cutBase(value *url.URL, base *url.URL) (string, bool) {
 	}
 
 	if base.Host == "" && base.Path == "" {
-		return "/" + value.Host + value.EscapedPath(), true
+		return "/" + strings.ReplaceAll(value.Host, "%", "%25") + value.EscapedPath(), true
 	}
 
 	if !strings.EqualFold(value.Host, base.Host) || !sameUser(value.User, base.User) {

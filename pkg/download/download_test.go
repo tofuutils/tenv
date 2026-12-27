@@ -132,6 +132,7 @@ func TestURLTransformerCases(t *testing.T) {
 		{name: "path prefix", prevBase: "https://github.com/org/", base: mirrorURL, value: "https://github.com/org/b.zip", want: "https://mirror.internal/github/b.zip"},
 		{name: "any host", prevBase: "https://", base: mirrorURL, value: "https://github.com/a/b.zip?token=x", want: "https://mirror.internal/github/github.com/a/b.zip?token=x"},
 		{name: "any host with port", prevBase: "https://", base: mirrorURL, value: "https://github.com:8443/a/b.zip", want: "https://mirror.internal/github/github.com:8443/a/b.zip"},
+		{name: "any host with IPv6 zone", prevBase: "https://", base: mirrorURL, value: "https://[fe80::1%25eth0]:8443/a/b.zip", want: "https://mirror.internal/github/[fe80::1%25eth0]:8443/a/b.zip"},
 		{name: "any host other scheme", prevBase: "https://", base: mirrorURL, value: "http://github.com/a/b.zip", want: "http://github.com/a/b.zip"},
 		{name: "any host with user", prevBase: "https://", base: mirrorURL, value: githubWithUser("secret") + "/a/b.zip", want: "https://mirror.internal/github/github.com/a/b.zip"},
 		{name: "same user", prevBase: githubWithUser("secret"), base: mirrorURL, value: githubWithUser("secret") + "/a/b.zip", want: "https://mirror.internal/github/a/b.zip"},
@@ -181,10 +182,12 @@ func TestURLTransformerInvalid(t *testing.T) {
 		{name: "previous base without slashes", prevBase: "https:github.com", base: validURL, value: validURL, want: "invalid old base url"},
 		{name: "previous base with query", prevBase: validURL + "/get?file=", base: validURL, value: validURL, want: "must not contain a query string"},
 		{name: "previous base with fragment", prevBase: validURL + "#part", base: validURL, value: validURL, want: "must not contain a query string"},
+		{name: "previous base with empty query", prevBase: validURL + "?", base: validURL, value: validURL, want: "must not contain a query string"},
+		{name: "previous base with empty fragment", prevBase: validURL + "#", base: validURL, value: validURL, want: "must not contain a query string"},
 		{name: "new base", prevBase: validURL, base: invalidURL, value: validURL, want: "invalid new base url"},
 		{name: "new base without slashes", prevBase: validURL, base: "localhost:8080", value: validURL, want: "invalid new base url"},
 		{name: "new base without match", prevBase: validURL, base: invalidURL, value: "https://example.org", want: "invalid new base url"},
-		{name: "value", prevBase: validURL, base: validURL, value: invalidURL, want: "invalid URL escape"},
+		{name: "value", prevBase: validURL, base: validURL, value: invalidURL, want: "invalid download url"},
 	}
 
 	for _, test := range tests {
@@ -218,8 +221,9 @@ func TestURLTransformerHidesPassword(t *testing.T) {
 	for _, transformer := range []download.URLTransformer{
 		download.NewURLTransformer(invalidURL, validURL),
 		download.NewURLTransformer(validURL, invalidURL),
+		download.NewURLTransformer(validURL, validURL),
 	} {
-		_, err := transformer(validURL)
+		_, err := transformer(invalidURL)
 		if err == nil {
 			t.Fatal("Expected an error")
 		}
