@@ -3,13 +3,12 @@ package sanitize
 import (
 	"fmt"
 	"path/filepath"
-	"strings"
 )
 
 // Sanitize archive file pathing from "G305" (file traversal).
 func ArchivePath(dirPath string, fileName string) (string, error) {
 	destPath := filepath.Join(dirPath, fileName)
-	if strings.HasPrefix(destPath, filepath.Clean(dirPath)) {
+	if rel, err := filepath.Rel(dirPath, destPath); err == nil && filepath.IsLocal(rel) {
 		return destPath, nil
 	}
 
