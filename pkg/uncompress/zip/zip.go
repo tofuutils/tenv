@@ -51,13 +51,13 @@ func copyZipFileToDir(zipFile *zip.File, dirPath string, filter func(string) boo
 		return err
 	}
 
-	if destPath[len(destPath)-1] == '/' {
-		// trailing slash indicates a directory
-		return os.MkdirAll(destPath, fileperm.RWE)
-	}
-
 	if !filter(destPath) {
 		return nil
+	}
+
+	// checked on the entry itself, filepath.Join drops the trailing slash of destPath
+	if zipFile.FileInfo().IsDir() {
+		return os.MkdirAll(destPath, fileperm.RWE)
 	}
 
 	reader, err := zipFile.Open()
