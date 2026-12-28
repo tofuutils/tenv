@@ -39,13 +39,13 @@ func buildZip(t *testing.T, entries ...entry) []byte {
 
 	var buf bytes.Buffer
 	writer := zip.NewWriter(&buf)
-	for _, e := range entries {
-		file, err := writer.Create(e.name)
+	for _, item := range entries {
+		file, err := writer.Create(item.name)
 		if err != nil {
-			t.Fatalf("Create(%q) error = %v", e.name, err)
+			t.Fatalf("Create(%q) error = %v", item.name, err)
 		}
-		if _, err = file.Write([]byte(e.content)); err != nil {
-			t.Fatalf("Write(%q) error = %v", e.name, err)
+		if _, err = file.Write([]byte(item.content)); err != nil {
+			t.Fatalf("Write(%q) error = %v", item.name, err)
 		}
 	}
 	if err := writer.Close(); err != nil {

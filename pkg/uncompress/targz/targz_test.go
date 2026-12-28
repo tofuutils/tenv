@@ -41,13 +41,13 @@ func buildTarGz(t *testing.T, entries ...entry) []byte {
 	var buf bytes.Buffer
 	gzipWriter := gzip.NewWriter(&buf)
 	tarWriter := tar.NewWriter(gzipWriter)
-	for _, e := range entries {
-		header := &tar.Header{Name: e.name, Typeflag: e.typeflag, Mode: 0o755, Size: int64(len(e.content))}
+	for _, item := range entries {
+		header := &tar.Header{Name: item.name, Typeflag: item.typeflag, Mode: 0o755, Size: int64(len(item.content))}
 		if err := tarWriter.WriteHeader(header); err != nil {
-			t.Fatalf("WriteHeader(%q) error = %v", e.name, err)
+			t.Fatalf("WriteHeader(%q) error = %v", item.name, err)
 		}
-		if _, err := tarWriter.Write([]byte(e.content)); err != nil {
-			t.Fatalf("Write(%q) error = %v", e.name, err)
+		if _, err := tarWriter.Write([]byte(item.content)); err != nil {
+			t.Fatalf("Write(%q) error = %v", item.name, err)
 		}
 	}
 	if err := tarWriter.Close(); err != nil {
