@@ -1,0 +1,3 @@
+```release-note:bug
+Keep the query string when rewriting download URLs, and only rewrite URLs whose host and path segments match `old_base_url`
+```

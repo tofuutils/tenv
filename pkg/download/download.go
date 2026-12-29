@@ -21,10 +21,19 @@ package download
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"net/url"
+	"strings"
+)
+
+var (
+	errOldBaseURL      = errors.New("invalid old base url")
+	errOldBaseURLQuery = errors.New("old base url must not contain a query string or a fragment")
+	errNewBaseURL      = errors.New("invalid new base url")
+	errDownloadURL     = errors.New("invalid download url")
 )
 
 type RequestOption = func(*http.Request)
@@ -95,17 +104,44 @@ func NoDisplay(string) {}
 type URLTransformer = func(string) (string, error)
 
 func NewURLTransformer(prevBaseURL string, baseURL string) URLTransformer {
-	prevLen := len(prevBaseURL)
-	if prevLen == 0 || baseURL == "" {
+	if prevBaseURL == "" || baseURL == "" {
 		return NoTransform
 	}
 
+	prevBase, err := url.Parse(prevBaseURL)
+	if err != nil || prevBase.Opaque != "" {
+		return failTransform(errOldBaseURL)
+	}
+
+	if strings.ContainsAny(prevBaseURL, "?#") {
+		return failTransform(errOldBaseURLQuery)
+	}
+
+	base, err := url.Parse(baseURL)
+	if err != nil || base.Opaque != "" {
+		return failTransform(errNewBaseURL)
+	}
+
 	return func(urlValue string) (string, error) {
-		if len(urlValue) < prevLen || urlValue[:prevLen] != prevBaseURL {
+		parsed, err := url.Parse(urlValue)
+		if err != nil {
+			return "", errDownloadURL
+		}
+
+		subPath, ok := cutBase(parsed, prevBase)
+		if !ok {
 			return urlValue, nil
 		}
 
-		return url.JoinPath(baseURL, urlValue[prevLen:])
+		transformed := base.JoinPath(subPath)
+		if parsed.RawQuery != "" {
+			transformed.RawQuery = parsed.RawQuery
+		}
+		if parsed.Fragment != "" {
+			transformed.Fragment, transformed.RawFragment = parsed.Fragment, parsed.RawFragment
+		}
+
+		return transformed.String(), nil
 	}
 }
 
@@ -121,4 +157,38 @@ func NoTransform(value string) (string, error) {
 
 func NoCheck(*http.Response) error {
 	return nil
+}
+
+func cutBase(value *url.URL, base *url.URL) (string, bool) {
+	if value.Scheme != base.Scheme {
+		return "", false
+	}
+
+	if base.Host == "" && base.Path == "" {
+		return "/" + strings.ReplaceAll(value.Host, "%", "%25") + value.EscapedPath(), true
+	}
+
+	if !strings.EqualFold(value.Host, base.Host) || !sameUser(value.User, base.User) {
+		return "", false
+	}
+
+	subPath, ok := strings.CutPrefix(value.EscapedPath(), strings.TrimRight(base.EscapedPath(), "/"))
+	if !ok || (subPath != "" && subPath[0] != '/') {
+		return "", false
+	}
+
+	return subPath, true
+}
+
+func failTransform(err error) URLTransformer {
+	return func(string) (string, error) {
+		return "", err
+	}
+}
+
+func sameUser(user1 *url.Userinfo, user2 *url.Userinfo) bool {
+	password1, _ := user1.Password()
+	password2, _ := user2.Password()
+
+	return user1.Username() == user2.Username() && password1 == password2
 }
