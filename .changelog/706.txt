@@ -1,0 +1,3 @@
+```release-note:bug
+Create directories for directory entries when extracting zip archives
+```
