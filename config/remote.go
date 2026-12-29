@@ -25,11 +25,13 @@ import (
 	configutils "github.com/tofuutils/tenv/v4/config/utils"
 	"github.com/tofuutils/tenv/v4/pkg/download"
 	githuburl "github.com/tofuutils/tenv/v4/pkg/github/url"
+	tofuurl "github.com/tofuutils/tenv/v4/versionmanager/retriever/tofu/url"
 )
 
 const (
 	InstallModeDirect = "direct"
 	ListModeHTML      = "html"
+	ListModeMirror    = "mirror"
 	ModeAPI           = "api"
 )
 
@@ -67,6 +69,9 @@ func (r RemoteConfig) GetInstallMode() string {
 	if r.defaultBaseURL == githuburl.Base && r.GetRemoteURL() != r.defaultURL {
 		defaultInstallMode = InstallModeDirect
 	}
+	if r.defaultURL == tofuurl.Github && r.GetRemoteURL() == r.defaultURL {
+		defaultInstallMode = ListModeMirror
+	}
 
 	return r.getValueForcedDefault("install_mode", r.installMode, defaultInstallMode)
 }
@@ -74,7 +79,11 @@ func (r RemoteConfig) GetInstallMode() string {
 func (r RemoteConfig) GetListMode() string {
 	defaultListMode := ListModeHTML
 	if r.GetListURL() == r.defaultURL {
-		defaultListMode = ModeAPI
+		if r.defaultURL == tofuurl.Github {
+			defaultListMode = ListModeMirror
+		} else {
+			defaultListMode = ModeAPI
+		}
 	}
 
 	return r.getValueForcedDefault("list_mode", r.listMode, defaultListMode)
