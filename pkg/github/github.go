@@ -129,7 +129,7 @@ func apiGetRequest(ctx context.Context, callURL string, authorizationHeader stri
 
 func checkRateLimit(resp *http.Response) error {
 	rateLimitRemaining := resp.Header.Get("X-Ratelimit-Remaining")
-	if rateLimitRemaining == "0" {
+	if resp.StatusCode != http.StatusOK && rateLimitRemaining == "0" {
 		return apimsg.ErrRateLimit
 	}
 

@@ -220,6 +220,44 @@ func TestCheckRateLimit(t *testing.T) {
 			t.Error("Unexpected rate limit error : ", err)
 		}
 	})
+
+	t.Run("LastRequest", func(t *testing.T) {
+		t.Parallel()
+
+		resp := newTestResponse(t, http.StatusOK, `{"tag_name":"v1.6.0"}`, "0")
+		defer resp.Body.Close()
+
+		err := checkRateLimit(resp)
+		if err != nil {
+			t.Error("Unexpected error on 200 response using the last request : ", err)
+		}
+	})
+}
+
+func TestListReleasesLastRequest(t *testing.T) {
+	t.Parallel()
+
+	server := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+		if request.URL.Query().Get("page") == "1" {
+			writer.Header().Set("X-Ratelimit-Remaining", "1")
+			_, _ = writer.Write([]byte(`[{"tag_name":"v1.6.0"}]`))
+
+			return
+		}
+
+		writer.Header().Set("X-Ratelimit-Remaining", "0")
+		_, _ = writer.Write([]byte(`[]`))
+	}))
+	t.Cleanup(server.Close)
+
+	releases, err := ListReleases(t.Context(), server.URL, "")
+	if err != nil {
+		t.Fatal("Unexpected list error : ", err)
+	}
+
+	if !slices.Equal(releases, []string{"1.6.0"}) {
+		t.Error("Unmatching results, get :", releases)
+	}
 }
 
 func newTestResponse(t *testing.T, statusCode int, body string, rateLimitRemaining string) *http.Response {
