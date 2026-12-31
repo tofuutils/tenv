@@ -1,0 +1,3 @@
+```release-note:bug
+Create the install lock file in the directory given by the `--root-path` flag, instead of the default root path
+```
