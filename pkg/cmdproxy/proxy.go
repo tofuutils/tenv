@@ -47,6 +47,13 @@ func Run(cmd *exec.Cmd, gha bool, getenv configutils.GetenvFunc) {
 	done := initIO(cmd, &exitCode, gha, getenv)
 	defer done()
 
+	signalChan := make(chan os.Signal, 1)
+	if gha {
+		// tenv relays the output, ending before the command would break its stdout and stderr
+		// (called before the start, a signal received in between should not end tenv)
+		signal.Notify(signalChan, relaySignals...)
+	}
+
 	err := cmd.Start()
 	if err != nil {
 		exitWithErrorMsg(cmd.Path, err, &exitCode)
@@ -54,12 +61,8 @@ func Run(cmd *exec.Cmd, gha bool, getenv configutils.GetenvFunc) {
 		return
 	}
 
-	signalChan := make(chan os.Signal, 1)
 	go transmitIncreasingSignal(signalChan, cmd.Process)
-	if gha {
-		// tenv relays the output, ending before the command would break its stdout and stderr
-		signal.Notify(signalChan, relaySignals...)
-	} else {
+	if !gha {
 		signal.Notify(signalChan, os.Interrupt)
 	}
 
