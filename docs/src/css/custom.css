@@ -1,0 +1,41 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* tenv brand palette, derived from the yellow/gold logo. */
+:root {
+  --ifm-color-primary: #9a6700;
+  --ifm-color-primary-dark: #7b5300;
+  --ifm-color-primary-darker: #5d3e00;
+  --ifm-color-primary-darkest: #3e2a00;
+  --ifm-color-primary-light: #b97b00;
+  --ifm-color-primary-lighter: #d79000;
+  --ifm-color-primary-lightest: #f6a400;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* Lighter gold palette for dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #f2cc60;
+  --ifm-color-primary-dark: #f0c344;
+  --ifm-color-primary-darker: #edba27;
+  --ifm-color-primary-darkest: #e4ad13;
+  --ifm-color-primary-light: #f4d57c;
+  --ifm-color-primary-lighter: #f7de99;
+  --ifm-color-primary-lightest: #f9e7b5;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Keep the hero dark so the yellow tenv logo stands out in both themes. */
+.hero--primary {
+  --ifm-hero-background-color: #1c1c20;
+  --ifm-hero-text-color: #f5f6f7;
+}
+
+/* Yellow button needs dark text for contrast in dark mode. */
+[data-theme='dark'] .button--primary {
+  color: #1c1c20;
+}

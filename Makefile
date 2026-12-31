@@ -14,7 +14,7 @@
 # limitations under the License.
 #
 
-.PHONY: build test e2e_test clean
+.PHONY: build test e2e_test clean docs
 
 ##@ General
 help: ## Display this help.
@@ -51,6 +51,13 @@ lint: ## Run Go linter
 ##@ Test
 test: ## Run Go tests
 	go test ./...
+
+##@ Docs
+docs: ## Generate documentation from README and build Docusaurus site.
+	@echo "Generating docs from README..."
+	@python3 scripts/gen-docs.py
+	@echo "Building Docusaurus site..."
+	@cd docs && npm run build
 
 ##@ E2e_test
 e2e_test: build ## Run e2e Go tests

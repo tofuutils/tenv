@@ -1,6 +1,6 @@
 <!-- BADGES -->
 <p align="center">
-  <a href="https://github.com/tofuutils/tenv/releases"><img src="https://img.shields.io/github/v/release/tofuutils/tenv?style=for-the-badge" alt="Github release"></a>
+  <a href="https://github.com/tofuutils/tenv/releases"><img src="https://img.shields.io/github/v/release/tofuutils/tenv?style=for-the-badge" alt="GitHub release"></a>
   <a href="https://github.com/tofuutils/tenv/graphs/contributors"><img src="https://img.shields.io/github/contributors/tofuutils/tenv?style=for-the-badge" alt="Contributors"></a>
   <img src="https://img.shields.io/maintenance/yes/2026.svg?style=for-the-badge" alt="maintenance status">
   <a href="https://goreportcard.com/report/github.com/tofuutils/tenv/"><img src="https://img.shields.io/badge/go%20report-A+-brightgreen.svg?style=for-the-badge" alt="Go report"></a>
@@ -45,7 +45,7 @@ Welcome to **tenv**, a versatile version manager for [OpenTofu](https://opentofu
 
 - Versatile version management: Easily switch between different versions of OpenTofu,
 Terraform, Terragrunt, Terramate and Atmos.
-- [Semver 2.0.0](https://semver.org/) Compatibility: Utilizes [go-version](https://github.com/hashicorp/go-version) for semantic versioning and use the [HCL](https://github.com/hashicorp/hcl) parser to extract required version constraint from OpenTofu/Terraform/Terragrunt files (see [required_version](#required_version) and [Terragrunt hcl](#terragrunt-hcl-file)).
+- [Semver 2.0.0](https://semver.org/) Compatibility: Utilizes [go-version](https://github.com/hashicorp/go-version) for semantic versioning and uses the [HCL](https://github.com/hashicorp/hcl) parser to extract the required version constraint from OpenTofu/Terraform/Terragrunt files (see [required_version](#required_version) and [Terragrunt hcl](#terragrunt-hcl-file)).
 - Signature verification: Supports [cosign](https://github.com/sigstore/cosign) (if present on your machine) and PGP (via [gopenpgp](https://github.com/ProtonMail/gopenpgp)), see [signature support](#signature-support).
 - Intuitive installation: Simple installation process with Homebrew and manual options.
 - Callable as [Go](https://go.dev) module, with a [Semver compatibility promise](https://semver.org/#summary) on [tenvlib](https://github.com/tofuutils/tenv/tree/main/versionmanager/tenvlib) wrapper package (get more information in [TENV_AS_LIB.md](https://github.com/tofuutils/tenv/blob/main/TENV_AS_LIB.md)).
@@ -53,17 +53,17 @@ Terraform, Terragrunt, Terramate and Atmos.
 <a id="difference-with-asdf"></a>
 ### Difference with asdf
 
-[asdf-vm](https://asdf-vm.com/) share the same goals than **tenv** : simplify the usage of several version of tools.
+[asdf-vm](https://asdf-vm.com/) shares the same goals as **tenv**: simplifying the usage of several versions of tools.
 
-asdf-vm is generic and extensible with a plugin system, key **tenv** differences :
+asdf-vm is generic and extensible with a plugin system, key **tenv** differences:
 - **tenv** is more specific and has features dedicated to OpenTofu, Terraform, Terragrunt, Terramate 
 and Atmos, like [HCL](https://github.com/hashicorp/hcl) parsing based detection (see [Key Features](#key-features)).
 - **tenv** is distributed as independent binaries and does not rely on any shell or other CLI executable.
 - **tenv** does better in terms of performance and platform compatibility. It works uniformly across all modern operating systems,
-including Linux, MacOS, Windows, BSD, and Solaris, whereas asdf-vm natively supports only Linux and MacOS.
+including Linux, macOS, Windows, BSD, and Solaris, whereas asdf-vm natively supports only Linux and macOS.
 - **tenv** checks the sha256 checksum and the signature of the checksum file with [cosign](https://github.com/sigstore/cosign). Check [Signature support](#signature-support) section for getting more information about it.
 - **tenv** command compatibility: In nearly all places you can use the exact syntax that works in tfenv / tofuenv.
-If you're coming from tfenv/tofuenv and comfortable with that way of working you can almost always use the same syntax with tenv.
+If you're coming from tfenv/tofuenv and are comfortable with that way of working, you can almost always use the same syntax with tenv.
 - **tenv** performance: It sounds incredibly useful, though it might be tough to get a real apples to apples comparison since the
 tools work differently in a lot of ways. The author of asdf did a great writeup of performance problems.
 
@@ -109,9 +109,9 @@ tools work differently in a lot of ways. The author of asdf did a great writeup 
 
 <a id="prerequisites"></a>
 ### Prerequisites
-If you need to enable cosign checks, install `cosign` (v.2.0+) tool via one of the following commands:
+If you need to enable cosign checks, install the `cosign` tool (v2.0+) with one of the following commands:
 
-<details markdown="1"><summary><b>MacOS (Homebrew, MacPorts)</b></summary><br>
+<details markdown="1"><summary><b>macOS (Homebrew, MacPorts)</b></summary><br>
 
 Installation via Homebrew:
 ```sh
@@ -167,7 +167,7 @@ sudo rpm -ivh cosign-${LATEST_VERSION}-1.x86_64.rpm
 ```
 
 </details>
-<details markdown="1"><summary><b>Linux: dkpg</b></summary><br>
+<details markdown="1"><summary><b>Linux: dpkg</b></summary><br>
 
 ```sh
 LATEST_VERSION=$(curl https://api.github.com/repos/sigstore/cosign/releases/latest | jq -r .tag_name | tr -d "v")
@@ -185,7 +185,7 @@ sudo dpkg -i cosign_${LATEST_VERSION}_amd64.deb
 #### Automatic Installation
 <details markdown="1"><summary><b>Arch Linux (AUR, Nix)</b></summary><br>
 
-This package is available on the Arch Linux User Repository.
+This package is available in the Arch User Repository.
 It can be installed using the yay AUR helper:
 ```sh
 yay tenv-bin
@@ -198,7 +198,7 @@ nix-env -i tenv
 
 </details>
 
-<details markdown="1"><summary><b>MacOS (Homebrew, MacPorts, Nix)</b></summary><br>
+<details markdown="1"><summary><b>macOS (Homebrew, MacPorts, Nix)</b></summary><br>
 
 Installation via Homebrew:
 ```console
@@ -255,7 +255,7 @@ snap install tenv
 apk add tenv --repository=http://dl-cdn.alpinelinux.org/alpine/edge/testing/
 ```
 
-#### Installation via Cloudsmith Artifact Management platform.
+#### Installation via Cloudsmith Artifact Management Platform
 
 Setup Cloudsmith repository [automatically](https://help.cloudsmith.io/docs/alpine-repository#public-repositories):
 ```sh
@@ -293,7 +293,7 @@ Installation via Nix package manager:
 nix-env -i tenv
 ```
 
-#### Installation via Cloudsmith Artifact Management platform.
+#### Installation via Cloudsmith Artifact Management Platform
 Setup Cloudsmith repository [automatically](https://help.cloudsmith.io/docs/debian-repository#public-repositories):
 ```sh
 curl -1sLf 'https://dl.cloudsmith.io/public/tofuutils/tenv/cfg/setup/bash.deb.sh' | sudo bash
@@ -305,9 +305,9 @@ sudo apt install tenv
 
 </details>
 
-<details markdown="1"><summary><b>RedHat</b></summary><br>
+<details markdown="1"><summary><b>Red Hat</b></summary><br>
 
-#### Installation via Cloudsmith Artifact Management platform.
+#### Installation via Cloudsmith Artifact Management Platform
 Setup Cloudsmith repository [automatically](https://help.cloudsmith.io/docs/redhat-repository#public-repositories):
 ```sh
 curl -1sLf 'https://dl.cloudsmith.io/public/tofuutils/tenv/cfg/setup/bash.rpm.sh' | sudo bash
@@ -358,7 +358,7 @@ On Gentoo, Portage manages a single system version of Terraform (`app-admin/terr
 
 <a id="manual-installation"></a>
 #### Manual Installation
-Get the most recent packaged binaries (`.deb`, `.rpm`, `.apk`, `pkg.tar.zst `, `.zip` or `.tar.gz` format) by visiting the [release page](https://github.com/tofuutils/tenv/releases). After downloading, unzip the folder and seamlessly integrate it into your system's `PATH`.
+Get the most recent packaged binaries (`.deb`, `.rpm`, `.apk`, `pkg.tar.zst`, `.zip` or `.tar.gz` format) by visiting the [release page](https://github.com/tofuutils/tenv/releases). After downloading, unzip the folder and seamlessly integrate it into your system's `PATH`.
 
 <a id="docker-installation"></a>
 
@@ -369,7 +369,7 @@ You can use dockerized version of tenv via the following command:
 ```sh
 docker run -it --rm tofuutils/tenv:latest help
 ```
-The docker container is not meant as a way to run tenv for CI pipelines, for local use, you should use one of the [packaged binaries](#manual-installation).
+The Docker container is not meant for running tenv in CI pipelines. For local use, you should use one of the [packaged binaries](#manual-installation).
 <a id="usage"></a>
 
 <a id="shell-completion"></a>
@@ -399,7 +399,7 @@ print -l $fpath
 ```
 </details>
 
-<details markdown="1"><summary><b>powershell</b></summary><br>
+<details markdown="1"><summary><b>PowerShell</b></summary><br>
 
 ```console
 tenv completion powershell | Out-String | Invoke-Expression
@@ -437,7 +437,7 @@ echo "source \$HOME/.tenv.completion.fish" >> ~/.config/fish/config.fish
 | `at` (`atmos`)      | [ATMOS_](#atmos-env-vars)  | [Atmos](https://atmos.tools)                   |
 
 
-Without subcommand `tenv` display interactive menus to manage tools and their versions.
+Without a subcommand, `tenv` displays interactive menus to manage tools and their versions.
 <p align="center">
   <a href="https://asciinema.org/a/670790">
     <img alt="tenv interactive" src="https://raw.githubusercontent.com/tofuutils/tenv/main/assets/tenv.gif" width="100%">
@@ -446,7 +446,7 @@ Without subcommand `tenv` display interactive menus to manage tools and their ve
 
 <details markdown="1"><summary><b>tenv &lt;tool&gt; install [version]</b></summary><br>
 
-Install a requested version of the tool (into `TENV_ROOT` directory from `<TOOL>_REMOTE` url).
+Install a requested version of the tool (into the `TENV_ROOT` directory from the `<TOOL>_REMOTE` URL).
 
 Without a parameter, the version to use is resolved automatically (see resolution order in [tools description](#technical-details), with `latest` as default in place of `latest-allowed`).
 
@@ -454,8 +454,8 @@ If a parameter is passed, available options include:
 
 - an exact [Semver 2.0.0](https://semver.org/) version string to install.
 - a [version constraint](https://opentofu.org/docs/language/expressions/version-constraints) string (checked against versions available at `<TOOL>_REMOTE` url).
-- `latest`, `latest-stable` (old name of `latest`) or `latest-pre` (include unstable version), which are checked against versions available at `<TOOL>_REMOTE` url.
-- `latest:<re>` or `min:<re>` to get first version matching with `<re>` as a [regexp](https://github.com/google/re2/wiki/Syntax) after a descending or ascending version sort.
+- `latest`, `latest-stable` (old name of `latest`) or `latest-pre` (includes unstable versions), which are checked against versions available at `<TOOL>_REMOTE` url.
+- `latest:<re>` or `min:<re>` to get first version matching `<re>` as a [regexp](https://github.com/google/re2/wiki/Syntax) after a descending or ascending version sort.
 - `latest-allowed` or `min-required` to scan your IAC files to detect which version is maximally allowed or minimally required. See [required_version](#required_version) docs.
 
 ```console
@@ -471,7 +471,7 @@ tenv <tool> install latest-allowed
 tenv <tool> install min-required
 ```
 
-A complete display :
+A complete display:
 
 ```console
 $ tenv tofu install 1.6.0
@@ -491,14 +491,14 @@ Installation of OpenTofu 1.6.0 successful
 
 Switch the default tool version to use (set in `TENV_ROOT/<TOOL>/version` file).
 
-`tenv <tool> use` has a `--working-dir`, `-w` flag to write a [version file](#version-files) in working directory.
+`tenv <tool> use` has a `--working-dir`, `-w` flag to write a [version file](#version-files) in the working directory.
 
 Available parameter options:
 
 - an exact [Semver 2.0.0](https://semver.org/) version string to use.
 - a [version constraint](https://opentofu.org/docs/language/expressions/version-constraints) string (checked against versions available in TENV_ROOT directory).
-- `latest`, `latest-stable` (old name of `latest`) or `latest-pre` (include unstable version), which are checked against versions available in TENV_ROOT directory.
-- `latest:<re>` or `min:<re>` to get first version matching with `<re>` as a [regexp](https://github.com/google/re2/wiki/Syntax) after a descending or ascending version sort.
+- `latest`, `latest-stable` (old name of `latest`) or `latest-pre` (includes unstable versions), which are checked against versions available in TENV_ROOT directory.
+- `latest:<re>` or `min:<re>` to get first version matching `<re>` as a [regexp](https://github.com/google/re2/wiki/Syntax) after a descending or ascending version sort.
 - `latest-allowed` or `min-required` to scan your IAC files to detect which version is maximally allowed or minimally required. See [required_version](#required_version) docs.
 
 ```console
@@ -514,7 +514,7 @@ tenv tofu use latest-allowed
 
 <details markdown="1"><summary><b>tenv &lt;tool&gt; detect</b></summary><br>
 
-Detect the used version of tool for the working directory.
+Detect the version of the tool used in the working directory.
 
 ```console
 $ tenv tofu detect
@@ -534,7 +534,7 @@ Atmos 1.72.0 will be run from this directory.
 
 <details markdown="1"><summary><b>tenv &lt;tool&gt; reset</b></summary><br>
 
-Reset used version of tool (remove `TENV_ROOT/<TOOL>/version` file).
+Reset the used version of the tool (remove the `TENV_ROOT/<TOOL>/version` file).
 
 ```console
 $ tenv tofu reset
@@ -546,7 +546,7 @@ Removed /home/dvaumoron/.tenv/OpenTofu/version
 
 <details markdown="1"><summary><b>tenv &lt;tool&gt; uninstall [version]</b></summary><br>
 
-Uninstall versions of the tool (remove it from `TENV_ROOT` directory).
+Uninstall versions of the tool (remove them from the `TENV_ROOT` directory).
 
 Without parameter, display an interactive list to select several versions.
 
@@ -621,7 +621,7 @@ $ tenv tf constraint "<= 1.5.7"
 Written <= 1.5.7 in /home/dvaumoron/.tenv/Terraform/constraint
 ```
 
-Or without expression :
+Or without an expression:
 
 ```console
 $ tenv tg constraint
@@ -696,7 +696,7 @@ Global Flags:
 
 Display PATH updated with tenv directory location first. With GITHUB_ACTIONS set to true, write tenv directory location to GITHUB_PATH.
 
-This command can be used when one of the managed tool is already installed on your system and hide the corresponding proxy (in that case `which tenv` and `which <tool>` will indicate different locations). The following shell call should resolve such issues :
+This command can be used when one of the managed tools is already installed on your system and hides the corresponding proxy (in that case `which tenv` and `which <tool>` will indicate different locations). The following shell call should resolve such issues:
 
 ```console
 export PATH=$(tenv update-path)
@@ -707,7 +707,7 @@ export PATH=$(tenv update-path)
 
 <details markdown="1"><summary><b>tenv version</b></summary><br>
 
-Display tenv current version.
+Display the current tenv version.
 
 ```console
 $ tenv version
@@ -721,7 +721,7 @@ tenv version v1.7.0
 <a id="environment-variables"></a>
 ## Environment variables
 
-**tenv** commands support global environment variables and variables by tool for : [OpenTofu](https://opentofu.org), [Terraform](https://www.terraform.io/), [TerraGrunt](https://terragrunt.gruntwork.io/) and [Atmos](https://atmos.tools).
+**tenv** commands support global environment variables and variables by tool for: [OpenTofu](https://opentofu.org), [Terraform](https://www.terraform.io/), [TerraGrunt](https://terragrunt.gruntwork.io/) and [Atmos](https://atmos.tools).
 
 
 <a id="tenv-vars"></a>
@@ -731,9 +731,9 @@ tenv version v1.7.0
 
 String (Default: current tenv binaries architecture)
 
-Allow to override the default architecture for binaries downloading during installation.
+Allows overriding the default architecture for binaries downloaded during installation.
 
-`tenv <tool>` subcommands `detect`, `install` and `use` support a `--arch`, `-a`  flag version.
+`tenv <tool>` subcommands `detect`, `install` and `use` support a `--arch`, `-a` flag.
 
 </details>
 
@@ -742,7 +742,7 @@ Allow to override the default architecture for binaries downloading during insta
 
 String (Default: false)
 
-If set to true **tenv** will automatically install missing tool versions needed.
+If set to true, **tenv** automatically installs missing tool versions.
 
 `tenv <tool>` subcommands `detect` and `use` support a `--install`, `-i` enabling flag, and a `--no-install`, `-n` disabling flag.
 
@@ -753,9 +753,9 @@ If set to true **tenv** will automatically install missing tool versions needed.
 
 String (Default: false)
 
-If set to true **tenv** detection of needed version will skip local check and verify compatibility on remote list.
+If set to true, **tenv** skips the local check during version detection and verifies compatibility against the remote list.
 
-`tenv <tool>` subcommands `detect` and `use` support a `--force-remote`, `-f` flag version.
+`tenv <tool>` subcommands `detect` and `use` support a `--force-remote`, `-f` flag.
 
 </details>
 
@@ -764,9 +764,9 @@ If set to true **tenv** detection of needed version will skip local check and ve
 
 String (Default: "")
 
-Allow to specify a GitHub token to increase [GitHub Rate limits for the REST API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api). Useful because OpenTofu, Terragrunt and Atmos binaries are downloaded from GitHub repository.
+Allows specifying a GitHub token to increase the [GitHub rate limits for the REST API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api). Useful because OpenTofu, Terragrunt and Atmos binaries are downloaded from GitHub repositories.
 
-`tenv tofu` and `tenv tg` subcommands `detect`, `install`, `list-remote` and `use` support a `--github-token`, `-t` flag version.
+`tenv tofu` and `tenv tg` subcommands `detect`, `install`, `list-remote` and `use` support a `--github-token`, `-t` flag.
 
 </details>
 
@@ -811,9 +811,9 @@ Path to a file containing the GitHub App's RSA private key in PEM format. Altern
 
 String (Default: false)
 
-If set to true **tenv** disable unnecessary output (including log level forced to off).
+If set to true **tenv** disables unnecessary output (including log level forced to off).
 
-`tenv` subcommands support a `--quiet`, `-q` flag version.
+`tenv` subcommands support a `--quiet`, `-q` flag.
 
 </details>
 
@@ -822,9 +822,9 @@ If set to true **tenv** disable unnecessary output (including log level forced t
 
 String (Default: "warn")
 
-Set **tenv** log level (possibilities sorted by decreasing verbosity : "trace", "debug", "info", "warn", "error", "off").
+Sets the **tenv** log level (possibilities sorted by decreasing verbosity: "trace", "debug", "info", "warn", "error", "off").
 
-`tenv` support a `--verbose`, `-v` flag which set log level to "trace".
+`tenv` supports a `--verbose`, `-v` flag which sets the log level to "trace".
 
 </details>
 
@@ -833,9 +833,9 @@ Set **tenv** log level (possibilities sorted by decreasing verbosity : "trace", 
 
 String (Default: `${TENV_ROOT}/remote.yaml`)
 
-The path to a yaml file for [advanced remote configuration](#advanced-remote-configuration) (can be used to call artifact mirror).
+The path to a YAML file for [advanced remote configuration](#advanced-remote-configuration) (used to call an artifact mirror).
 
-`tenv <tool>` subcommands `detect`, `install`, `list-remote` and `use`  support a `--remote-conf`, `-c` flag version.
+`tenv <tool>` subcommands `detect`, `install`, `list-remote` and `use` support a `--remote-conf`, `-c` flag.
 
 </details>
 
@@ -844,9 +844,9 @@ The path to a yaml file for [advanced remote configuration](#advanced-remote-con
 
 String (Default: `${HOME}/.tenv`)
 
-The path to a directory where the local OpenTofu versions, Terraform versions, Terragrunt versions and tenv configuration files exist.
+The path to a directory where the local OpenTofu versions, Terraform versions, Terragrunt versions, and tenv configuration files are stored.
 
-`tenv` support a `--root-path`, `-r` flag version.
+`tenv` supports a `--root-path`, `-r` flag.
 
 </details>
 
@@ -855,7 +855,7 @@ The path to a directory where the local OpenTofu versions, Terraform versions, T
 
 String (Default: false)
 
-If set to true **tenv** disable tracking of last use date for installed versions. It allow to avoid warning message when **tenv** is installed as root user and run with a normal user by skipping the writing of `last-use.txt`. This will lead to misselection with `not-used-for` and `not-used-since` behavior of `tenv uninstall`.
+If set to true, **tenv** disables tracking of the last use date for installed versions. It avoids a warning message when **tenv** is installed as the root user and run by a normal user, by skipping writes to `last-use.txt`. This leads to incorrect selection with the `not-used-for` and `not-used-since` behaviors of `tenv uninstall`.
 
 </details>
 
@@ -864,7 +864,7 @@ If set to true **tenv** disable tracking of last use date for installed versions
 
 String (Default: signature)
 
-Set **tenv** validation, known values are "signature" (check SHA256 and its signature, see [signature support](#signature-support)), "sha" (only check SHA256), "none" (no validation).
+Sets the **tenv** validation mode. Known values are "signature" (check SHA256 and its signature, see [signature support](#signature-support)), "sha" (only check SHA256), "none" (no validation).
 
 </details>
 
@@ -873,7 +873,7 @@ Set **tenv** validation, known values are "signature" (check SHA256 and its sign
 
 String (Default: false)
 
-If set to true **tenv** proxies exposes proxied output `stdout`, `stderr`, and `exitcode` by writing them into GITHUB_OUTPUT in [multiline format](https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions#multiline-strings). GitHub Actions set it (see [default environment variables](https://docs.github.com/en/actions/learn-github-actions/variables#default-environment-variables)).
+If set to true, **tenv** proxies expose the proxied output `stdout`, `stderr`, and `exitcode` by writing them into GITHUB_OUTPUT in [multiline format](https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions#multiline-strings). GitHub Actions sets it (see [default environment variables](https://docs.github.com/en/actions/learn-github-actions/variables#default-environment-variables)).
 
 </details>
 
@@ -882,7 +882,7 @@ If set to true **tenv** proxies exposes proxied output `stdout`, `stderr`, and `
 
 String (Default: "")
 
-Needed when GITHUB_ACTIONS is set to true, path to a file to write proxied output.
+Path to a file where proxied output is written. Needed when GITHUB_ACTIONS is set to true.
 
 </details>
 
@@ -891,7 +891,7 @@ Needed when GITHUB_ACTIONS is set to true, path to a file to write proxied outpu
 
 String (Default: "")
 
-Used by `tenv update-path` when GITHUB_ACTIONS is set to true, path to a file to write tenv directory location.
+Path to a file where `tenv update-path` writes the tenv directory location. Used when GITHUB_ACTIONS is set to true.
 
 </details>
 
@@ -903,7 +903,7 @@ Used by `tenv update-path` when GITHUB_ACTIONS is set to true, path to a file to
 
 String (Default: false)
 
-Switch `tofu` proxy to an agnostic proxy (behave like `tf`, see [resolution order](#project-binaries)).
+Switch `tofu` proxy to an agnostic proxy (behaves like `tf`, see [resolution order](#project-binaries)).
 
 </details>
 
@@ -920,7 +920,7 @@ Same as TENV_ARCH (compatibility with [tofuenv](https://github.com/tofuutils/tof
 Same as TENV_AUTO_INSTALL (compatibility with [tofuenv](https://github.com/tofuutils/tofuenv)).
 
 #### Example 1
-Use OpenTofu version 1.6.1 that is not installed, and auto installation stay disabled :
+Use OpenTofu version 1.6.1, which is not installed, with auto installation disabled:
 
 ```console
 $ tenv use 1.6.1
@@ -928,7 +928,7 @@ Written 1.6.1 in /home/dvaumoron/.tenv/OpenTofu/version
 ```
 
 #### Example 2
-Use OpenTofu version 1.6.0 that is not installed, and auto installation is enabled :
+Use OpenTofu version 1.6.0, which is not installed, with auto installation enabled:
 
 ```console
 $ TOFUENV_AUTO_INSTALL=true tenv tofu use 1.6.0
@@ -954,10 +954,10 @@ Same as TENV_FORCE_REMOTE.
 
 <details markdown="1"><summary><b>TOFUENV_INSTALL_MODE</b></summary><br>
 
-String (the default depend on TOFUENV_REMOTE, without change on it, it is "api" else it is "direct")
+String (the default depends on TOFUENV_REMOTE: "api" when unchanged, "direct" otherwise)
 
-- "api" install mode retrieve download url of OpenTofu from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TOFUENV_REMOTE must comply with it).
-- "direct" install mode generate download url of OpenTofu based on TOFUENV_REMOTE.
+- "api" install mode retrieves download URL of OpenTofu from [GitHub REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TOFUENV_REMOTE must comply with it).
+- "direct" install mode generate download URL of OpenTofu based on TOFUENV_REMOTE.
 - "mirror" install mode generate download url with TOFUENV_URL_TEMPLATE (as specified in [TofuDL mirror specification](https://github.com/opentofu/tofudl/blob/main/MIRROR-SPECIFICATION.md))
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
@@ -967,11 +967,11 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 <details markdown="1"><summary><b>TOFUENV_LIST_MODE</b></summary><br>
 
-String (the default depend on TOFUENV_LIST_URL, without change on it, it is "api" else it is "html")
+String (the default depends on TOFUENV_LIST_URL: "api" when unchanged, "html" otherwise)
 
-- "api" list mode retrieve information of OpenTofu releases from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TOFUENV_LIST_URL must comply with it).
-- "html" list mode extract information of OpenTofu releases from parsing an html page at TOFUENV_LIST_URL.
-- "mirror" list mode retrieve information of OpenTofu releases at TOFUENV_LIST_URL as [TofuDL Mirroring format](https://get.opentofu.org/tofu/api.json)
+- "api" list mode retrieves information of OpenTofu releases from [GitHub REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TOFUENV_LIST_URL must comply with it).
+- "html" list mode extracts information of OpenTofu releases from parsing an html page at TOFUENV_LIST_URL.
+- "mirror" list mode retrieves information of OpenTofu releases at TOFUENV_LIST_URL as [TofuDL Mirroring format](https://get.opentofu.org/tofu/api.json)
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -982,7 +982,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: copy TOFUENV_REMOTE, default is overloaded by "https://get.opentofu.org/tofu/api.json" when TOFUENV_LIST_MODE is "mirror")
 
-Allow to override the remote url only for the releases listing.
+Allows overriding the remote URL only for the releases listing.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -993,9 +993,9 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: "")
 
-Allow to specify a local file path or URL to OpenTofu PGP public key. If a URL is provided (starting with "http://" or "https://"), the key will be downloaded from that URL. If a local file path is provided, the key will be read from that location. If not set, the key will be downloaded from the default URL (https://get.opentofu.org/opentofu.asc).
+Allows specifying a local file path or URL to OpenTofu PGP public key. If a URL is provided (starting with "http://" or "https://"), the key will be downloaded from that URL. If a local file path is provided, the key will be read from that location. If not set, the key will be downloaded from the default URL (https://get.opentofu.org/opentofu.asc).
 
-`tenv tofu` subcommands `detect`, `ìnstall` and `use` support a `--key-file`, `-k` flag version.
+`tenv tofu` subcommands `detect`, `install` and `use` support a `--key-file`, `-k` flag.
 
 </details>
 
@@ -1004,9 +1004,9 @@ Allow to specify a local file path or URL to OpenTofu PGP public key. If a URL i
 
 String (Default: https://api.github.com/repos/opentofu/opentofu/releases)
 
-URL to install OpenTofu, when TOFUENV_REMOTE differ from its default value, TOFUENV_INSTALL_MODE is set to "direct" and TOFUENV_LIST_MODE is set to "html" (assume an artifact proxy usage).
+URL to install OpenTofu, when TOFUENV_REMOTE differs from its default value, TOFUENV_INSTALL_MODE is set to "direct" and TOFUENV_LIST_MODE is set to "html" (assumes artifact proxy usage).
 
-`tenv tofu` subcommands `detect`, `install`, `list-remote` and `use` support a `--remote-url`, `-u` flag version.
+`tenv tofu` subcommands `detect`, `install`, `list-remote` and `use` support a `--remote-url`, `-u` flag.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1017,7 +1017,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: "")
 
-Could be used with TOFUENV_REMOTE_USER to specify HTTP basic auth when same credential are used with TOFUENV_REMOTE and TOFUENV_LIST_URL (instead of `https://user:password@host.org` URL format).
+Can be used with TOFUENV_REMOTE_USER to specify HTTP basic auth when the same credentials are used with TOFUENV_REMOTE and TOFUENV_LIST_URL (instead of `https://user:password@host.org` URL format).
 
 </details>
 
@@ -1026,7 +1026,7 @@ Could be used with TOFUENV_REMOTE_USER to specify HTTP basic auth when same cred
 
 String (Default: "")
 
-Could be used with TOFUENV_REMOTE_PASSWORD to specify HTTP basic auth when same credential are used with TOFUENV_REMOTE and TOFUENV_LIST_URL (instead of `https://user:password@host.org` URL format).
+Can be used with TOFUENV_REMOTE_PASSWORD to specify HTTP basic auth when the same credentials are used with TOFUENV_REMOTE and TOFUENV_LIST_URL (instead of `https://user:password@host.org` URL format).
 
 </details>
 
@@ -1058,7 +1058,7 @@ Same as TENV_GITHUB_TOKEN (compatibility with [tofuenv](https://github.com/tofuu
 
 String (Default: "")
 
-If not empty string, this variable overrides OpenTofu default constraint, specified in ${TENV_ROOT}/OpenTofu/constraint file.
+If set, this variable overrides OpenTofu default constraint, specified in the `${TENV_ROOT}/OpenTofu/constraint` file.
 
 </details>
 
@@ -1067,7 +1067,7 @@ If not empty string, this variable overrides OpenTofu default constraint, specif
 
 String (Default: "")
 
-If not empty string, this variable overrides OpenTofu fallback version, specified in ${TENV_ROOT}/OpenTofu/version file.
+If set, this variable overrides OpenTofu fallback version, specified in the `${TENV_ROOT}/OpenTofu/version` file.
 
 </details>
 
@@ -1076,11 +1076,11 @@ If not empty string, this variable overrides OpenTofu fallback version, specifie
 
 String (Default: "")
 
-If not empty string, this variable overrides OpenTofu version, specified in [`.opentofu-version`](#opentofu-version-files) files.
+If set, this variable overrides OpenTofu version, specified in [`.opentofu-version`](#opentofu-version-files) files.
 
-`tenv tofu` subcommands `install` and `detect` also respects this variable.
+`tenv tofu` subcommands `install` and `detect` also respect this variable.
 
-e.g. with :
+e.g. with:
 
 ```console
 $ tofu version
@@ -1088,7 +1088,7 @@ OpenTofu v1.6.1
 on linux_amd64
 ```
 
-then :
+then:
 
 ```console
 $ TOFUENV_TOFU_VERSION=1.6.0 tofu version
@@ -1106,7 +1106,7 @@ on linux_amd64
 
 String (Default: false)
 
-Switch `terraform` proxy to an agnostic proxy (behave like `tf`, see [resolution order](#project-binaries)).
+Switch `terraform` proxy to an agnostic proxy (behaves like `tf`, see [resolution order](#project-binaries)).
 
 </details>
 
@@ -1134,9 +1134,9 @@ Same as TENV_FORCE_REMOTE.
 
 <details markdown="1"><summary><b>TFENV_HASHICORP_PGP_KEY</b></summary><br>
 
-Allow to specify a local file path or URL to Hashicorp PGP public key. If a URL is provided (starting with "http://" or "https://"), the key will be downloaded from that URL. If a local file path is provided, the key will be read from that location. If not set, the key will be downloaded from the default URL (https://www.hashicorp.com/.well-known/pgp-key.txt).
+Allows specifying a local file path or URL to HashiCorp PGP public key. If a URL is provided (starting with "http://" or "https://"), the key will be downloaded from that URL. If a local file path is provided, the key will be read from that location. If not set, the key will be downloaded from the default URL (https://www.hashicorp.com/.well-known/pgp-key.txt).
 
-`tenv tf` subcommands `detect`, `ìnstall` and `use` support a `--key-file`, `-k` flag version.
+`tenv tf` subcommands `detect`, `install` and `use` support a `--key-file`, `-k` flag.
 </details>
 
 
@@ -1144,8 +1144,8 @@ Allow to specify a local file path or URL to Hashicorp PGP public key. If a URL 
 
 String (Default: "api")
 
-- "api" install mode retrieve download url of Terraform from [Hashicorp Release API](https://releases.hashicorp.com/docs/api/v1) (TFENV_REMOTE must comply with it).
-- "direct" install mode generate download url of Terraform based on TFENV_REMOTE.
+- "api" install mode retrieves download URL of Terraform from [HashiCorp Release API](https://releases.hashicorp.com/docs/api/v1) (TFENV_REMOTE must comply with it).
+- "direct" install mode generate download URL of Terraform based on TFENV_REMOTE.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1154,10 +1154,10 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 <details markdown="1"><summary><b>TFENV_LIST_MODE</b></summary><br>
 
-String (the default depend on TFENV_LIST_URL, without change on it, it is "api" else it is "html")
+String (the default depends on TFENV_LIST_URL: "api" when unchanged, "html" otherwise)
 
-- "api" list mode retrieve information of Terraform releases from [Hashicorp Release API](https://releases.hashicorp.com/docs/api/v1) (TFENV_LIST_URL must comply with it).
-- "html" list mode extract information of Terraform releases from parsing an html page in TFENV_LIST_URL.
+- "api" list mode retrieves information of Terraform releases from [HashiCorp Release API](https://releases.hashicorp.com/docs/api/v1) (TFENV_LIST_URL must comply with it).
+- "html" list mode extracts information of Terraform releases from parsing an html page in TFENV_LIST_URL.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1168,7 +1168,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: copy TFENV_REMOTE)
 
-Allow to override the remote url only for the releases listing.
+Allows overriding the remote URL only for the releases listing.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1179,9 +1179,9 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: https://releases.hashicorp.com)
 
-URL to install Terraform, changing it assume an artifact proxy use (TFENV_LIST_URL copy it, and if it differ from its default value, TFENV_LIST_MODE is set to "html", because an artifact proxy usage will not disturb the retrieving of index.json for a release, but will freeze the json list of releases).
+URL to install Terraform, changing it assumes artifact proxy use (TFENV_LIST_URL copy it, and if it differs from its default value, TFENV_LIST_MODE is set to "html", because an artifact proxy usage will not disturb the retrieving of index.json for a release, but will freeze the json list of releases).
 
-`tenv tf` subcommands `detect`, `install`, `list-remote` and `use` support a `--remote-url`, `-u` flag version.
+`tenv tf` subcommands `detect`, `install`, `list-remote` and `use` support a `--remote-url`, `-u` flag.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1192,7 +1192,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: "")
 
-Could be used with TFENV_REMOTE_USER to specify HTTP basic auth when same credential are used with TFENV_REMOTE and TFENV_LIST_URL (instead of `https://user:password@host.org` URL format).
+Can be used with TFENV_REMOTE_USER to specify HTTP basic auth when the same credentials are used with TFENV_REMOTE and TFENV_LIST_URL (instead of `https://user:password@host.org` URL format).
 
 </details>
 
@@ -1201,7 +1201,7 @@ Could be used with TFENV_REMOTE_USER to specify HTTP basic auth when same creden
 
 String (Default: "")
 
-Could be used with TFENV_REMOTE_PASSWORD to specify HTTP basic auth when same credential are used with TFENV_REMOTE and TFENV_LIST_URL (instead of `https://user:password@host.org` URL format).
+Can be used with TFENV_REMOTE_PASSWORD to specify HTTP basic auth when the same credentials are used with TFENV_REMOTE and TFENV_LIST_URL (instead of `https://user:password@host.org` URL format).
 
 </details>
 
@@ -1217,7 +1217,7 @@ Same as TENV_ROOT (compatibility with [tfenv](https://github.com/tfutils/tfenv))
 
 String (Default: "")
 
-If not empty string, this variable overrides Terraform default constraint, specified in ${TENV_ROOT}/Terraform/constraint file.
+If set, this variable overrides Terraform default constraint, specified in the `${TENV_ROOT}/Terraform/constraint` file.
 
 </details>
 
@@ -1226,7 +1226,7 @@ If not empty string, this variable overrides Terraform default constraint, speci
 
 String (Default: "")
 
-If not empty string, this variable overrides Terraform fallback version, specified in ${TENV_ROOT}/Terraform/version file.
+If set, this variable overrides Terraform fallback version, specified in the `${TENV_ROOT}/Terraform/version` file.
 
 </details>
 
@@ -1235,11 +1235,11 @@ If not empty string, this variable overrides Terraform fallback version, specifi
 
 String (Default: "")
 
-If not empty string, this variable overrides Terraform version, specified in [`.terraform-version`](#terraform-version-files) files.
+If set, this variable overrides Terraform version, specified in [`.terraform-version`](#terraform-version-files) files.
 
-`tenv tf` subcommands `install` and `detect` also respects this variable.
+`tenv tf` subcommands `install` and `detect` also respect this variable.
 
-e.g. with :
+e.g. with:
 
 ```console
 $ terraform version
@@ -1247,7 +1247,7 @@ Terraform v1.7.2
 on linux_amd64
 ```
 
-then :
+then:
 
 ```console
 $ TFENV_TERRAFORM_VERSION=1.7.0 terraform version
@@ -1267,10 +1267,10 @@ is 1.7.2. You can update by downloading from https://www.terraform.io/downloads.
 
 <details markdown="1"><summary><b>TG_INSTALL_MODE</b></summary><br>
 
-String (the default depend on TG_REMOTE, without change on it, it is "api" else it is "direct")
+String (the default depends on TG_REMOTE: "api" when unchanged, "direct" otherwise)
 
-- "api" install mode retrieve download url of Terragrunt from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TG_REMOTE must comply with it).
-- "direct" install mode generate download url of Terragrunt based on TG_REMOTE.
+- "api" install mode retrieves download URL of Terragrunt from [GitHub REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TG_REMOTE must comply with it).
+- "direct" install mode generate download URL of Terragrunt based on TG_REMOTE.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1279,10 +1279,10 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 <details markdown="1"><summary><b>TG_LIST_MODE</b></summary><br>
 
-String (the default depend on TG_LIST_URL, without change on it, it is "api" else it is "html")
+String (the default depends on TG_LIST_URL: "api" when unchanged, "html" otherwise)
 
-- "api" list mode retrieve information of Terragrunt releases from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TG_LIST_URL must comply with it).
-- "html" list mode extract information of Terragrunt releases from parsing an html page in TG_LIST_URL.
+- "api" list mode retrieves information of Terragrunt releases from [GitHub REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TG_LIST_URL must comply with it).
+- "html" list mode extracts information of Terragrunt releases from parsing an html page in TG_LIST_URL.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1293,7 +1293,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: copy TG_REMOTE)
 
-Allow to override the remote url only for the releases listing.
+Allows overriding the remote URL only for the releases listing.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1304,9 +1304,9 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: https://api.github.com/repos/gruntwork-io/terragrunt/releases)
 
-URL to install Terragrunt, when TG_REMOTE differ from its default value, TG_INSTALL_MODE is set to "direct" and TG_LIST_MODE is set to "html" (assume an artifact proxy usage).
+URL to install Terragrunt, when TG_REMOTE differs from its default value, TG_INSTALL_MODE is set to "direct" and TG_LIST_MODE is set to "html" (assumes artifact proxy usage).
 
-`tenv tg` subcommands `detect`, `install`, `list-remote` and `use` support a `--remote-url`, `-u` flag version.
+`tenv tg` subcommands `detect`, `install`, `list-remote` and `use` support a `--remote-url`, `-u` flag.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1317,7 +1317,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: "")
 
-Could be used with TG_REMOTE_USER to specify HTTP basic auth when same credential are used with TG_REMOTE and TG_LIST_URL (instead of `https://user:password@host.org` URL format).
+Can be used with TG_REMOTE_USER to specify HTTP basic auth when the same credentials are used with TG_REMOTE and TG_LIST_URL (instead of `https://user:password@host.org` URL format).
 
 </details>
 
@@ -1326,7 +1326,7 @@ Could be used with TG_REMOTE_USER to specify HTTP basic auth when same credentia
 
 String (Default: "")
 
-Could be used with TG_REMOTE_PASSWORD to specify HTTP basic auth when same credential are used with TG_REMOTE and TG_LIST_URL (instead of `https://user:password@host.org` URL format).
+Can be used with TG_REMOTE_PASSWORD to specify HTTP basic auth when the same credentials are used with TG_REMOTE and TG_LIST_URL (instead of `https://user:password@host.org` URL format).
 
 </details>
 
@@ -1335,7 +1335,7 @@ Could be used with TG_REMOTE_PASSWORD to specify HTTP basic auth when same crede
 
 String (Default: "")
 
-If not empty string, this variable overrides Terragrunt default constraint, specified in ${TENV_ROOT}/Terragrunt/constraint file.
+If set, this variable overrides Terragrunt default constraint, specified in the `${TENV_ROOT}/Terragrunt/constraint` file.
 
 </details>
 
@@ -1344,7 +1344,7 @@ If not empty string, this variable overrides Terragrunt default constraint, spec
 
 String (Default: "")
 
-If not empty string, this variable overrides Terragrunt fallback version, specified in ${TENV_ROOT}/Terragrunt/version file.
+If set, this variable overrides Terragrunt fallback version, specified in the `${TENV_ROOT}/Terragrunt/version` file.
 
 </details>
 
@@ -1353,18 +1353,18 @@ If not empty string, this variable overrides Terragrunt fallback version, specif
 
 String (Default: "")
 
-If not empty string, this variable overrides Terragrunt version, specified in [`.terragrunt-version`](#terragrunt-version-files) files.
+If set, this variable overrides Terragrunt version, specified in [`.terragrunt-version`](#terragrunt-version-files) files.
 
-`tenv tg` subcommands `install` and `detect` also respects this variable.
+`tenv tg` subcommands `install` and `detect` also respect this variable.
 
-e.g. with :
+e.g. with:
 
 ```console
 $ terragrunt -v
 terragrunt version v0.55.1
 ```
 
-then :
+then:
 
 ```console
 $ TG_VERSION=0.54.1 terragrunt -v
@@ -1380,10 +1380,10 @@ terragrunt version v0.54.1
 
 <details markdown="1"><summary><b>TM_INSTALL_MODE</b></summary><br>
 
-String (the default depend on TM_REMOTE, without change on it, it is "api" else it is "direct")
+String (the default depends on TM_REMOTE: "api" when unchanged, "direct" otherwise)
 
-- "api" install mode retrieve download url of Terramate from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TM_REMOTE must comply with it).
-- "direct" install mode generate download url of Terramate based on TM_REMOTE.
+- "api" install mode retrieves download URL of Terramate from [GitHub REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TM_REMOTE must comply with it).
+- "direct" install mode generate download URL of Terramate based on TM_REMOTE.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1392,10 +1392,10 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 <details markdown="1"><summary><b>TM_LIST_MODE</b></summary><br>
 
-String (the default depend on TM_LIST_URL, without change on it, it is "api" else it is "html")
+String (the default depends on TM_LIST_URL: "api" when unchanged, "html" otherwise)
 
-- "api" list mode retrieve information of Terramate releases from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TM_LIST_URL must comply with it).
-- "html" list mode extract information of Terramate releases from parsing an html page in TM_LIST_URL.
+- "api" list mode retrieves information of Terramate releases from [GitHub REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (TM_LIST_URL must comply with it).
+- "html" list mode extracts information of Terramate releases from parsing an html page in TM_LIST_URL.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1406,7 +1406,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: copy TM_REMOTE)
 
-Allow to override the remote url only for the releases listing.
+Allows overriding the remote URL only for the releases listing.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1417,9 +1417,9 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: https://api.github.com/repos/terramate-io/terramate/releases)
 
-URL to install Terramate, when TM_REMOTE differ from its default value, TM_INSTALL_MODE is set to "direct" and TM_LIST_MODE is set to "html" (assume an artifact proxy usage).
+URL to install Terramate, when TM_REMOTE differs from its default value, TM_INSTALL_MODE is set to "direct" and TM_LIST_MODE is set to "html" (assumes artifact proxy usage).
 
-`tenv tm` subcommands `detect`, `install`, `list-remote` and `use` support a `--remote-url`, `-u` flag version.
+`tenv tm` subcommands `detect`, `install`, `list-remote` and `use` support a `--remote-url`, `-u` flag.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1430,7 +1430,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: "")
 
-Could be used with TM_REMOTE_USER to specify HTTP basic auth when same credential are used with TM_REMOTE and TM_LIST_URL (instead of `https://user:password@host.org` URL format).
+Can be used with TM_REMOTE_USER to specify HTTP basic auth when the same credentials are used with TM_REMOTE and TM_LIST_URL (instead of `https://user:password@host.org` URL format).
 
 </details>
 
@@ -1439,7 +1439,7 @@ Could be used with TM_REMOTE_USER to specify HTTP basic auth when same credentia
 
 String (Default: "")
 
-Could be used with TM_REMOTE_PASSWORD to specify HTTP basic auth when same credential are used with TM_REMOTE and TM_LIST_URL (instead of `https://user:password@host.org` URL format).
+Can be used with TM_REMOTE_PASSWORD to specify HTTP basic auth when the same credentials are used with TM_REMOTE and TM_LIST_URL (instead of `https://user:password@host.org` URL format).
 
 </details>
 
@@ -1448,7 +1448,7 @@ Could be used with TM_REMOTE_PASSWORD to specify HTTP basic auth when same crede
 
 String (Default: "")
 
-If not empty string, this variable overrides Terramate default constraint, specified in ${TENV_ROOT}/Terramate/constraint file.
+If set, this variable overrides Terramate default constraint, specified in the `${TENV_ROOT}/Terramate/constraint` file.
 
 </details>
 
@@ -1457,7 +1457,7 @@ If not empty string, this variable overrides Terramate default constraint, speci
 
 String (Default: "")
 
-If not empty string, this variable overrides Terramate fallback version, specified in ${TENV_ROOT}/Terramate/version file.
+If set, this variable overrides Terramate fallback version, specified in the `${TENV_ROOT}/Terramate/version` file.
 
 </details>
 
@@ -1466,18 +1466,18 @@ If not empty string, this variable overrides Terramate fallback version, specifi
 
 String (Default: "")
 
-If not empty string, this variable overrides Terramate version, specified in [`.terramate-version`](#terramate-version-files) files.
+If set, this variable overrides Terramate version, specified in [`.terramate-version`](#terramate-version-files) files.
 
-`tenv tm` subcommands `install` and `detect` also respects this variable.
+`tenv tm` subcommands `install` and `detect` also respect this variable.
 
-e.g. with :
+e.g. with:
 
 ```console
 $ terramate version
 0.13.0
 ```
 
-then :
+then:
 
 ```console
 $ TM_VERSION=0.12.0 terramate version
@@ -1493,10 +1493,10 @@ $ TM_VERSION=0.12.0 terramate version
 
 <details markdown="1"><summary><b>ATMOS_INSTALL_MODE</b></summary><br>
 
-String (the default depend on ATMOS_REMOTE, without change on it, it is "api" else it is "direct")
+String (the default depends on ATMOS_REMOTE: "api" when unchanged, "direct" otherwise)
 
-- "api" install mode retrieve download url of Atmos from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (ATMOS_REMOTE must comply with it).
-- "direct" install mode generate download url of Atmos based on ATMOS_REMOTE.
+- "api" install mode retrieves download URL of Atmos from [GitHub REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (ATMOS_REMOTE must comply with it).
+- "direct" install mode generate download URL of Atmos based on ATMOS_REMOTE.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1505,10 +1505,10 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 <details markdown="1"><summary><b>ATMOS_LIST_MODE</b></summary><br>
 
-String (the default depend on ATMOS_LIST_URL, without change on it, it is "api" else it is "html")
+String (the default depends on ATMOS_LIST_URL: "api" when unchanged, "html" otherwise)
 
-- "api" list mode retrieve information of Atmos releases from [Github REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (ATMOS_LIST_URL must comply with it).
-- "html" list mode extract information of Atmos releases from parsing an html page in ATMOS_LIST_URL.
+- "api" list mode retrieves information of Atmos releases from [GitHub REST API](https://docs.github.com/en/rest?apiVersion=2022-11-28) (ATMOS_LIST_URL must comply with it).
+- "html" list mode extracts information of Atmos releases from parsing an html page in ATMOS_LIST_URL.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1519,7 +1519,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: copy ATMOS_REMOTE)
 
-Allow to override the remote url only for the releases listing.
+Allows overriding the remote URL only for the releases listing.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1530,9 +1530,9 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: https://api.github.com/repos/cloudposse/atmos/releases)
 
-URL to install Atmos when ATMOS_REMOTE differ from its default value, ATMOS_INSTALL_MODE is set to "direct" and ATMOS_LIST_MODE is set to "html" (assume an artifact proxy usage).
+URL to install Atmos when ATMOS_REMOTE differs from its default value, ATMOS_INSTALL_MODE is set to "direct" and ATMOS_LIST_MODE is set to "html" (assumes artifact proxy usage).
 
-`tenv atmos` subcommands `detect`, `install`, `list-remote` and `use` support a `--remote-url`, `-u` flag version.
+`tenv atmos` subcommands `detect`, `install`, `list-remote` and `use` support a `--remote-url`, `-u` flag.
 
 See [advanced remote configuration](#advanced-remote-configuration) for more details.
 
@@ -1543,7 +1543,7 @@ See [advanced remote configuration](#advanced-remote-configuration) for more det
 
 String (Default: "")
 
-Could be used with ATMOS_REMOTE_USER to specify HTTP basic auth when same credential are used with ATMOS_REMOTE and ATMOS_LIST_URL (instead of `https://user:password@host.org` URL format).
+Can be used with ATMOS_REMOTE_USER to specify HTTP basic auth when the same credentials are used with ATMOS_REMOTE and ATMOS_LIST_URL (instead of `https://user:password@host.org` URL format).
 
 </details>
 
@@ -1552,7 +1552,7 @@ Could be used with ATMOS_REMOTE_USER to specify HTTP basic auth when same creden
 
 String (Default: "")
 
-Could be used with ATMOS_REMOTE_PASSWORD to specify HTTP basic auth when same credential are used with ATMOS_REMOTE and ATMOS_LIST_URL (instead of `https://user:password@host.org` URL format).
+Can be used with ATMOS_REMOTE_PASSWORD to specify HTTP basic auth when the same credentials are used with ATMOS_REMOTE and ATMOS_LIST_URL (instead of `https://user:password@host.org` URL format).
 
 </details>
 
@@ -1561,7 +1561,7 @@ Could be used with ATMOS_REMOTE_PASSWORD to specify HTTP basic auth when same cr
 
 String (Default: "")
 
-If not empty string, this variable overrides Atmos default constraint, specified in ${TENV_ROOT}/Atmos/constraint file.
+If set, this variable overrides Atmos default constraint, specified in the `${TENV_ROOT}/Atmos/constraint` file.
 
 </details>
 
@@ -1570,7 +1570,7 @@ If not empty string, this variable overrides Atmos default constraint, specified
 
 String (Default: "")
 
-If not empty string, this variable overrides Atmos fallback version, specified in ${TENV_ROOT}/Atmos/version file.
+If set, this variable overrides Atmos fallback version, specified in the `${TENV_ROOT}/Atmos/version` file.
 
 </details>
 
@@ -1579,11 +1579,11 @@ If not empty string, this variable overrides Atmos fallback version, specified i
 
 String (Default: "")
 
-If not empty string, this variable overrides Atmos version, specified in [`.atmos-version`](#atmos-version-files) files.
+If set, this variable overrides Atmos version, specified in [`.atmos-version`](#atmos-version-files) files.
 
-`tenv atmos` subcommands `install` and `detect` also respects this variable.
+`tenv atmos` subcommands `install` and `detect` also respect this variable.
 
-e.g. with :
+e.g. with:
 
 ```console
 $ atmos version
@@ -1591,7 +1591,7 @@ $ atmos version
 
 ```
 
-then :
+then:
 
 ```console
 $ ATMOS_VERSION=1.70 atmos version
@@ -1601,46 +1601,46 @@ $ ATMOS_VERSION=1.70 atmos version
 </details>
 
 <a id="version-files"></a>
-## version files
+## Version files
 
 <a id="default-version-file"></a>
-<details markdown="1"><summary><b>default version file</b></summary><br>
+<details markdown="1"><summary><b>Default version file</b></summary><br>
 
-The `TENV_ROOT/<TOOL>/version` file is the tool default version used when no project specific or user specific are found. It can be written with `tenv <tool> use`.
+The `TENV_ROOT/<TOOL>/version` file is the tool default version, used when no project-specific or user-specific version is found. It can be written with `tenv <tool> use`.
 
 </details>
 
 <a id="opentofu-version-files"></a>
-<details markdown="1"><summary><b>opentofu version files</b></summary><br>
+<details markdown="1"><summary><b>OpenTofu version files</b></summary><br>
 
-If you put a `.opentofu-version` file in the working directory, one of its parent directory, or user home directory, **tenv** detects it and uses the version written in it.
-Note, that TOFUENV_TOFU_VERSION can be used to override version specified by `.opentofu-version` file.
+If you put a `.opentofu-version` file in the working directory, one of its parent directories, or the user home directory, **tenv** detects it and uses the version written in it.
+Note that TOFUENV_TOFU_VERSION can be used to override version specified by `.opentofu-version` file.
 
-Recognize same values as `tenv tofu use` command.
+Recognizes the same values as `tenv tofu use` command.
 
 See [required_version](https://opentofu.org/docs/language/settings#specifying-a-required-opentofu-version) docs.
 
 </details>
 
 <a id="terraform-version-files"></a>
-<details markdown="1"><summary><b>terraform version files</b></summary><br>
+<details markdown="1"><summary><b>Terraform version files</b></summary><br>
 
-If you put a `.terraform-version` or `.tfswitchrc` file in the working directory, one of its parent directory, or user home directory, **tenv** detects it and uses the version written in it.
-Note, that TFENV_TERRAFORM_VERSION can be used to override version specified by those files.
+If you put a `.terraform-version` or `.tfswitchrc` file in the working directory, one of its parent directories, or the user home directory, **tenv** detects it and uses the version written in it.
+Note that TFENV_TERRAFORM_VERSION can be used to override version specified by those files.
 
-Recognize same values as `tenv tf use` command.
+Recognizes the same values as `tenv tf use` command.
 
 See [required_version](https://developer.hashicorp.com/terraform/language/block/terraform#required_version) docs.
 
 </details>
 
 <a id="terragrunt-version-files"></a>
-<details markdown="1"><summary><b>terragrunt version files</b></summary><br>
+<details markdown="1"><summary><b>Terragrunt version files</b></summary><br>
 
-If you put a `.terragrunt-version` or a `.tgswitchrc` file in the working directory, one of its parent directory, or user home directory, **tenv** detects it and uses the version written in it. **tenv** also detect a `version` field in a `.tgswitch.toml` in same places.
-Note, that TG_VERSION can be used to override version specified by those files.
+If you put a `.terragrunt-version` or a `.tgswitchrc` file in the working directory, one of its parent directories, or the user home directory, **tenv** detects it and uses the version written in it. **tenv** also detects a `version` field in a `.tgswitch.toml` in the same places.
+Note that TG_VERSION can be used to override version specified by those files.
 
-Recognize same values as `tenv tg use` command.
+Recognizes the same values as `tenv tg use` command.
 
 </details>
 
@@ -1658,29 +1658,29 @@ If both `root.hcl` and `terragrunt.hcl` (or their `.json` versions) are present,
 </details>
 
 <a id="terramate-version-files"></a>
-<details markdown="1"><summary><b>terramate version files</b></summary><br>
+<details markdown="1"><summary><b>Terramate version files</b></summary><br>
 
-If you put a `.terramate-version` file in the working directory, one of its parent directory, or user home directory, **tenv** detects it and uses the version written in it.
-Note, that TM_VERSION can be used to override version specified by those files.
+If you put a `.terramate-version` file in the working directory, one of its parent directories, or the user home directory, **tenv** detects it and uses the version written in it.
+Note that TM_VERSION can be used to override version specified by those files.
 
-Recognize same values as `tenv tm use` command.
+Recognizes the same values as `tenv tm use` command.
 
 </details>
 
 <a id="atmos-version-files"></a>
-<details markdown="1"><summary><b>atmos version files</b></summary><br>
+<details markdown="1"><summary><b>Atmos version files</b></summary><br>
 
-If you put a `.atmos-version` file in the working directory, one of its parent directory, or user home directory, **tenv** detects it and uses the version written in it.
-Note, that ATMOS_VERSION can be used to override version specified by those files.
+If you put a `.atmos-version` file in the working directory, one of its parent directories, or the user home directory, **tenv** detects it and uses the version written in it.
+Note that ATMOS_VERSION can be used to override version specified by those files.
 
-Recognize same values as `tenv atmos use` command.
+Recognizes the same values as `tenv atmos use` command.
 
 </details>
 
 <a id="required_version"></a>
 <details markdown="1"><summary><b>required_version</b></summary><br>
 
-the `latest-allowed` or `min-required` strategies scan through your IAC files (see list in [project binaries](#project-binaries)) and identify a version conforming to the constraint in the relevant files. They fallback to `latest` when no IAC files and no default constraint are found, and can optionally be used with a default constraint as detailed in [project binaries](#project-binaries).
+The `latest-allowed` and `min-required` strategies scan through your IAC files (see list in [project binaries](#project-binaries)) and identify a version conforming to the constraint in the relevant files. They fallback to `latest` when no IAC files and no default constraint are found, and can optionally be used with a default constraint as detailed in [project binaries](#project-binaries).
 
 Hidden files (name starting with a dot, like `.terraform.tf` or the `._main.tf` files macOS can leave behind) are ignored during the scan, as Terraform and OpenTofu do.
 
@@ -1720,9 +1720,11 @@ Solutions:
 <a id="project-binaries"></a>
 ### Project binaries
 
-All the proxy binaries return the exit code `42` on error happening before proxied command call.
+All the proxy binaries return the exit code `42` on errors that happen before the proxied command call.
 
 <a id="version-resolution"></a>
+### Version resolution
+
 Every tool proxy resolves the version to run with the same order:
 
 1. the tool version environment variable (e.g. `TOFUENV_TOFU_VERSION`, `TFENV_TERRAFORM_VERSION`)
@@ -1734,9 +1736,9 @@ Every tool proxy resolves the version to run with the same order:
 
 <details markdown="1"><summary><b>tofu</b></summary><br>
 
-The `tofu` command in this project is a proxy to OpenTofu's `tofu` command  managed by **tenv**.
+The `tofu` command in this project is a proxy to OpenTofu's `tofu` command managed by **tenv**.
 
-The version resolution order is :
+The version resolution order is:
 
 - TOFUENV_TOFU_VERSION environment variable
 - `.opentofu-version` file
@@ -1749,7 +1751,7 @@ The version resolution order is :
 - `${TENV_ROOT}/OpenTofu/version` file (can be written with `tenv tofu use`)
 - `latest-allowed`
 
-The `latest-allowed` strategy rely on [required_version](#required_version) from .tofu, .tofu.json, .tf or .tf.json files with a fallback to `latest` when no constraint are found. Moreover it is possible to add a default constraint with TOFUENV_TOFU_DEFAULT_CONSTRAINT environment variable or `${TENV_ROOT}/OpenTofu/constraint` file (can be written with `tenv tofu constraint`). The default constraint is added while using `latest-allowed`, `min-required` or custom constraint. A default constraint with `latest-allowed` or `min-required` will avoid the fallback to `latest` when there is no .tf or .tf.json files.
+The `latest-allowed` strategy relies on [required_version](#required_version) from .tofu, .tofu.json, .tf or .tf.json files with a fallback to `latest` when no constraint are found. Moreover it is possible to add a default constraint with TOFUENV_TOFU_DEFAULT_CONSTRAINT environment variable or `${TENV_ROOT}/OpenTofu/constraint` file (can be written with `tenv tofu constraint`). The default constraint is added while using `latest-allowed`, `min-required` or a custom constraint. A default constraint with `latest-allowed` or `min-required` will avoid the fallback to `latest` when there are no .tf or .tf.json files.
 
 </details>
 
@@ -1757,7 +1759,7 @@ The `latest-allowed` strategy rely on [required_version](#required_version) from
 
 The `terraform` command in this project is a proxy to HashiCorp's `terraform` command managed by **tenv**.
 
-The version resolution order is :
+The version resolution order is:
 
 - TFENV_TERRAFORM_VERSION environment variable
 - `.terraform-version` file
@@ -1771,7 +1773,7 @@ The version resolution order is :
 - `${TENV_ROOT}/Terraform/version` file (can be written with `tenv tf use`)
 - `latest-allowed`
 
-The `latest-allowed` strategy rely on [required_version](#required_version) from .tf or .tf.json files with a fallback to `latest` when no constraint are found. Moreover it is possible to add a default constraint with TFENV_TERRAFORM_DEFAULT_CONSTRAINT environment variable or `${TENV_ROOT}/Terraform/constraint` file (can be written with `tenv tf constraint`). The default constraint is added while using `latest-allowed`, `min-required` or custom constraint. A default constraint with `latest-allowed` or `min-required` will avoid the fallback to `latest` when there is no .tf or .tf.json files.
+The `latest-allowed` strategy relies on [required_version](#required_version) from .tf or .tf.json files with a fallback to `latest` when no constraint are found. Moreover it is possible to add a default constraint with TFENV_TERRAFORM_DEFAULT_CONSTRAINT environment variable or `${TENV_ROOT}/Terraform/constraint` file (can be written with `tenv tf constraint`). The default constraint is added while using `latest-allowed`, `min-required` or a custom constraint. A default constraint with `latest-allowed` or `min-required` will avoid the fallback to `latest` when there are no .tf or .tf.json files.
 
 </details>
 
@@ -1780,7 +1782,7 @@ The `latest-allowed` strategy rely on [required_version](#required_version) from
 
 The `terragrunt` command in this project is a proxy to Gruntwork's `terragrunt` command managed by **tenv**.
 
-The version resolution order is :
+The version resolution order is:
 
 - TG_VERSION environment variable
 - `.terragrunt-version` file
@@ -1795,7 +1797,7 @@ The version resolution order is :
 - `${TENV_ROOT}/Terragrunt/version` file (can be written with `tenv tg use`)
 - `latest-allowed`
 
-The `latest-allowed` strategy has no information for Terragrunt and will fallback to `latest` unless there is default constraint. Adding a default constraint could be done with TG_DEFAULT_CONSTRAINT environment variable or `${TENV_ROOT}/Terragrunt/constraint` file (can be written with `tenv tg constraint`). The default constraint is added while using `latest-allowed`, `min-required` or custom constraint. A default constraint with `latest-allowed` or `min-required` will avoid there fallback to `latest`.
+The `latest-allowed` strategy has no information for Terragrunt and will fallback to `latest` unless there is a default constraint. You can add a default constraint with TG_DEFAULT_CONSTRAINT environment variable or `${TENV_ROOT}/Terragrunt/constraint` file (can be written with `tenv tg constraint`). The default constraint is added while using `latest-allowed`, `min-required` or a custom constraint. A default constraint with `latest-allowed` or `min-required` will avoid the fallback to `latest`.
 
 </details>
 
@@ -1804,7 +1806,7 @@ The `latest-allowed` strategy has no information for Terragrunt and will fallbac
 
 The `terramate` command in this project is a proxy to Terramate's `terramate` command managed by **tenv**.
 
-The version resolution order is :
+The version resolution order is:
 
 - TM_VERSION environment variable
 - `.terramate-version` file
@@ -1812,7 +1814,7 @@ The version resolution order is :
 - `${TENV_ROOT}/Terramate/version` file (can be written with `tenv tm use`)
 - `latest-allowed`
 
-The `latest-allowed` strategy has no information for Terramate and will fallback to `latest` unless there is default constraint. Adding a default constraint could be done with TM_DEFAULT_CONSTRAINT environment variable or `${TENV_ROOT}/Terramate/constraint` file (can be written with `tenv tm constraint`). The default constraint is added while using `latest-allowed`, `min-required` or custom constraint. A default constraint with `latest-allowed` or `min-required` will avoid there fallback to `latest`.
+The `latest-allowed` strategy has no information for Terramate and will fallback to `latest` unless there is a default constraint. You can add a default constraint with TM_DEFAULT_CONSTRAINT environment variable or `${TENV_ROOT}/Terramate/constraint` file (can be written with `tenv tm constraint`). The default constraint is added while using `latest-allowed`, `min-required` or a custom constraint. A default constraint with `latest-allowed` or `min-required` will avoid the fallback to `latest`.
 
 </details>
 
@@ -1821,7 +1823,7 @@ The `latest-allowed` strategy has no information for Terramate and will fallback
 
 The `atmos` command in this project is a proxy to Cloudposse's `atmos` command managed by **tenv**.
 
-The version resolution order is :
+The version resolution order is:
 
 - ATMOS_VERSION environment variable
 - `.atmos-version` file
@@ -1831,9 +1833,9 @@ The version resolution order is :
 - `latest-allowed`
 
 The `latest-allowed` strategy has no information for Atmos and will fallback to `latest`
-unless there is default constraint. Adding a default constraint could be done with
+unless there is a default constraint. You can add a default constraint with
 ATMOS_DEFAULT_CONSTRAINT environment variable or `${TENV_ROOT}/Atmos/constraint` file (can
-be written with `tenv atmos constraint`). The default constraint is added while using `latest-allowed`, `min-required` or custom constraint. A default constraint with `latest-allowed` or `min-required` will avoid there fallback to `latest`.
+be written with `tenv atmos constraint`). The default constraint is added while using `latest-allowed`, `min-required` or a custom constraint. A default constraint with `latest-allowed` or `min-required` will avoid the fallback to `latest`.
 
 </details>
 
@@ -1870,55 +1872,55 @@ Because the OpenTofu pass covers the whole search path before Terraform is consi
 <a id="advanced-remote-configuration"></a>
 ### Advanced remote configuration
 
-This advanced configuration is meant to call artifact mirror (like [JFrog Artifactory](https://jfrog.com/artifactory)).
+This advanced configuration is meant to call an artifact mirror (like [JFrog Artifactory](https://jfrog.com/artifactory)).
 
-The yaml file from TENV_REMOTE_CONF path can have one part for each supported proxy : `tofu`, `terraform`, `terragrunt`, `terramate` and `atmos`.
+The yaml file from TENV_REMOTE_CONF path can have one part for each supported proxy: `tofu`, `terraform`, `terragrunt`, `terramate` and `atmos`.
 
-<details markdown="1"><summary><b>yaml fields description</b></summary><br>
+<details markdown="1"><summary><b>YAML fields description</b></summary><br>
 
-Each part can have the following string field : `install_mode`, `list_mode`, `list_url`, `url`, `new_base_url`, `old_base_url`, `selector` and `part`
+Each part can have the following string fields: `install_mode`, `list_mode`, `list_url`, `url`, `new_base_url`, `old_base_url`, `selector` and `part`
 
-With `install_mode` set to "direct", **tenv** skip the release information fetching and generate download url instead of reading them from API (overridden by `<TOOL>_INSTALL_MODE` env var).
+With `install_mode` set to "direct", **tenv** skips the release information fetching and generates the download URL instead of reading them from API (overridden by `<TOOL>_INSTALL_MODE` env var).
 
-With `list_mode` set to "html", **tenv** change the fetching of all releases information from API to parse the parent html page of artifact location, see `selector` and `part` (overridden by `<TOOL>_LIST_MODE` env var).
+With `list_mode` set to "html", **tenv** changes the fetching of all releases information from the API to parse the parent HTML page of the artifact location, see `selector` and `part` (overridden by `<TOOL>_LIST_MODE` env var).
 
-`url` allows to override the default remote url (overridden by flag or `<TOOL>_REMOTE` env var).
+`url` allows overriding the default remote URL (overridden by flag or `<TOOL>_REMOTE` env var).
 
-`list_url` allows to override the remote url only for the releases listing (overridden by `<TOOL>_LIST_URL` env var).
+`list_url` allows overriding the remote url only for the releases listing (overridden by `<TOOL>_LIST_URL` env var).
 
-`old_base_url` and `new_base_url` are used as url rewrite rule (if an url has the same scheme, credentials and host as the old base url, and a path under its path, it will be changed to use the new base url). An old base url without host, like `https://`, matches any host and the host is added to the path of the new base url. The query string of the original url is kept, and replaces the one of the new base url. An old base url must end on a full path segment (`https://example.com/org` does not match `https://example.com/organization`), and can not have a query string or a fragment.
+`old_base_url` and `new_base_url` are used as a url rewrite rule (if a url has the same scheme, credentials and host as the old base url, and a path under its path, it will be changed to use the new base url). An old base url without host, like `https://`, matches any host and the host is added to the path of the new base url. The query string of the original url is kept, and replaces the one of the new base url. An old base url must end with a full path segment (`https://example.com/org` does not match `https://example.com/organization`), and cannot have a query string or a fragment.
 
-If `old_base_url` and `new_base_url` are empty, **tenv** try to guess right behaviour based on previous fields.
+If `old_base_url` and `new_base_url` are empty, **tenv** tries to guess the right behavior based on the previous fields.
 
-`selector` is used to gather in a list all matching html node and `part` choose on which node part (attribute name or "#text" for inner text) a version will be extracted (selector default to "a" (html link) and part default to "href" (link target))
+`selector` is used to gather in a list all matching HTML nodes and `part` chooses on which node part (attribute name or "#text" for inner text) a version will be extracted (selector defaults to "a" (HTML link) and part defaults to "href" (link target))
 
 </details>
 
 
 <details markdown="1"><summary><b>Examples</b></summary><br>
 
-Those examples assume that a GitHub proxy at https://artifactory.example.com/artifactory/github have the same behavior than [JFrog Artifactory](https://jfrog.com/artifactory) :
+Those examples assume that a GitHub proxy at https://artifactory.example.com/artifactory/github has the same behavior as [JFrog Artifactory](https://jfrog.com/artifactory):
 
 - mirror https://github.com/opentofu/opentofu/releases/download/v1.6.0/tofu_1.6.0_linux_amd64.zip at https://artifactory.example.com/artifactory/github/opentofu/opentofu/releases/download/v1.6.0/tofu_1.6.0_linux_amd64.zip.
 - have at https://artifactory.example.com/artifactory/github/opentofu/opentofu/releases/download an html page with links on existing sub folder like "v1.6.0/"
 
-Example 1 : Retrieve Terraform binaries and list available releases from the mirror (TFENV_LIST_MODE is optional because TFENV_LIST_URL differ from its default(when TFENV_LIST_URL is not set, it copy TFENV_REMOTE)).
+Example 1: Retrieve Terraform binaries and list available releases from the mirror (TFENV_LIST_MODE is optional because TFENV_LIST_URL differs from its default (when TFENV_LIST_URL is not set, it copies TFENV_REMOTE)).
 
 ```console
 TFENV_REMOTE=https://artifactory.example.com/artifactory/hashicorp
 TFENV_LIST_MODE=html
 ```
 
-Example 2 : Retrieve Terraform binaries from the mirror and list available releases from the Hashicorp releases API.
+Example 2: Retrieve Terraform binaries from the mirror and list available releases from the HashiCorp releases API.
 
 ```console
 TFENV_REMOTE=https://artifactory.example.com/artifactory/hashicorp
 TFENV_LIST_URL=https://releases.hashicorp.com
 ```
 
-Example 1 & 2, does not need install mode (by release index.json is figed in mirror without problem), however create a rewrite rule from "https://releases.hashicorp.com" to "https://artifactory.example.com/artifactory/hashicorp" to obtains correct download URLs.
+Example 1 & 2 do not need install mode (the release index.json is available in the mirror without problem), but you must create a rewrite rule from "https://releases.hashicorp.com" to "https://artifactory.example.com/artifactory/hashicorp" to obtain the correct download URLs.
 
-Example 3 : Retrieve OpenTofu binaries and list available releases from the mirror (TOFUENV_INSTALL_MODE and TOFUENV_LIST_MODE are optional because overloading TOFUENV_REMOTE already change them).
+Example 3: Retrieve OpenTofu binaries and list available releases from the mirror (TOFUENV_INSTALL_MODE and TOFUENV_LIST_MODE are optional because overloading TOFUENV_REMOTE already changes them).
 
 ```console
 TOFUENV_REMOTE=https://artifactory.example.com/artifactory/github
@@ -1926,7 +1928,7 @@ TOFUENV_INSTALL_MODE=direct
 TOFUENV_LIST_MODE=html
 ```
 
-Example 4 : Retrieve OpenTofu binaries from the mirror and list available releases from the GitHub API (TOFUENV_INSTALL_MODE is optional because overloading TOFUENV_REMOTE already set it to "direct").
+Example 4: Retrieve OpenTofu binaries from the mirror and list available releases from the GitHub API (TOFUENV_INSTALL_MODE is optional because overloading TOFUENV_REMOTE already set it to "direct").
 
 ```console
 TOFUENV_REMOTE=https://artifactory.example.com/artifactory/github
@@ -1934,9 +1936,9 @@ TOFUENV_INSTALL_MODE=direct
 TOFUENV_LIST_URL=https://api.github.com/repos/opentofu/opentofu/releases
 ```
 
-Example 3 & 4, does not create a rewrite rule (the direct install mode build correct download URLs).
+Example 3 & 4 do not need a rewrite rule (the direct install mode builds the correct download URLs).
 
-Example 5 : Install Terragrunt directly from GitHub release downloads, bypassing the GitHub REST API to avoid rate limits without needing a GitHub token.
+Example 5: Install Terragrunt directly from GitHub release downloads, bypassing the GitHub REST API to avoid rate limits without needing a GitHub token.
 
 ```console
 TG_REMOTE=https://github.com
@@ -1944,7 +1946,7 @@ TG_REMOTE=https://github.com
 
 Pointing TG_REMOTE at https://github.com switches TG_INSTALL_MODE to "direct" and TG_LIST_MODE to "html" automatically, so `tenv tg install <version>` resolves the download URL as `https://github.com/gruntwork-io/terragrunt/releases/download/v<version>/terragrunt_<os>_<arch>` directly.
 
-Example 1 & 4 can be merged in a remote.yaml :
+Example 1 & 4 can be merged in a remote.yaml:
 
 ```yaml
 tofu:
@@ -2004,7 +2006,7 @@ $ tenv tofu install 1.6.0 & tenv tofu install 1.6.1
 
 <details markdown="1"><summary><b>OpenTofu signature support</b></summary><br>
 
-**tenv** checks the sha256 checksum and the signature of the checksum file with [cosign](https://github.com/sigstore/cosign) (if present on your machine) or PGP (via [gopenpgp](https://github.com/ProtonMail/gopenpgp)). However, unstable OpenTofu versions are signed only with cosign (in this case, if cosign is not found tenv will display a warning).
+**tenv** checks the sha256 checksum and the signature of the checksum file with [cosign](https://github.com/sigstore/cosign) (if present on your machine) or PGP (via [gopenpgp](https://github.com/ProtonMail/gopenpgp)). However, unstable OpenTofu versions are signed only with cosign (in this case, if cosign is not found, **tenv** displays a warning).
 
 </details>
 
@@ -2034,21 +2036,31 @@ You can use `cosign` to verify the signature of `tenv` releases. Below is an exa
 > [!NOTE]
 > The example below is a bash script that could be useful if you are wanting to automate installation of `tenv` in a developer environment. Adapt it to fit your specific use case.
 
-```bash
-# Get latest release
-LATEST_VERSION=$(curl --silent https://api.github.com/repos/tofuutils/tenv/releases/latest | jq -r .tag_name) #v2.6.1
+### Get latest release
 
-# Get checksum files
+```bash
+LATEST_VERSION=$(curl --silent https://api.github.com/repos/tofuutils/tenv/releases/latest | jq -r .tag_name) #v2.6.1
+```
+
+### Get checksum files
+
+```bash
 curl --silent -OL https://github.com/tofuutils/tenv/releases/download/${LATEST_VERSION}/tenv_${LATEST_VERSION}_checksums.txt
 curl --silent -OL https://github.com/tofuutils/tenv/releases/download/${LATEST_VERSION}/tenv_${LATEST_VERSION}_checksums.txt.sig
 curl --silent -OL https://github.com/tofuutils/tenv/releases/download/${LATEST_VERSION}/tenv_${LATEST_VERSION}_checksums.txt.pem
+```
 
-# Get RPM files
+### Get RPM files
+
+```bash
 curl --silent -OL https://github.com/tofuutils/tenv/releases/download/${LATEST_VERSION}/tenv_${LATEST_VERSION}_amd64.rpm
 curl --silent -OL https://github.com/tofuutils/tenv/releases/download/${LATEST_VERSION}/tenv_${LATEST_VERSION}_amd64.rpm.sig
 curl --silent -OL https://github.com/tofuutils/tenv/releases/download/${LATEST_VERSION}/tenv_${LATEST_VERSION}_amd64.rpm.pem
+```
 
-# Verify signatures
+### Verify signatures
+
+```bash
 cosign \
     verify-blob \
     --certificate-identity "https://github.com/tofuutils/tenv/.github/workflows/release.yml@refs/tags/${LATEST_VERSION}" \
@@ -2068,8 +2080,11 @@ cosign \
     "tenv_${LATEST_VERSION}_amd64.rpm"
 
 TENV_ASSET_CHECK=$?
+```
 
-# Check everything is good before installation
+### Check everything is good before installation
+
+```bash
 if [ "$TENV_SIG_CHECK" -eq "0" ] && [ "$TENV_ASSET_CHECK" -eq "0" ] && shasum -a 256 -c "tenv_${LATEST_VERSION}_checksums.txt" --ignore-missing
 then
   dnf install "tenv_${LATEST_VERSION}_amd64.rpm" -y
@@ -2084,7 +2099,7 @@ fi
 
 Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
 
-Check out our [contributing guide](CONTRIBUTING.md) to get started.
+Check out our [contributing guide](https://github.com/tofuutils/tenv/blob/main/CONTRIBUTING.md) to get started.
 
 Don't forget to give the project a star! Thanks again!
 
@@ -2092,9 +2107,9 @@ Don't forget to give the project a star! Thanks again!
 ## Community
 Have questions or suggestions? Reach out to us via:
 
-* [GitHub Issues](LINK_TO_ISSUES)
-* User/Developer Group: Join github community to get update of Harbor's news, features, releases, or to provide suggestion and feedback.
-* Slack: Join tofuutils's community for discussion and ask questions: OpenTofu, channel: #tofuutils
+* [GitHub Issues](https://github.com/tofuutils/tenv/issues)
+* User/Developer Group: Join the GitHub community to get updates on tenv's news, features, and releases, or to share suggestions and feedback.
+* Slack: Join the tofuutils community to discuss and ask questions. OpenTofu channel: #tofuutils
 
 
 <a id="authors"></a>
@@ -2119,4 +2134,4 @@ tenv is based on [tofuenv](https://github.com/tofuutils/tofuenv) and [gotofuenv]
 
 <a id="licence"></a>
 ## LICENSE
-The tenv project is distributed under the Apache 2.0 license. See [LICENSE](LICENSE).
+The tenv project is distributed under the Apache 2.0 license. See [LICENSE](https://github.com/tofuutils/tenv/blob/main/LICENSE).

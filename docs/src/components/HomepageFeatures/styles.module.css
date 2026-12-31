@@ -1,0 +1,13 @@
+.features {
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+  width: 100%;
+}
+
+.featureIcon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.5rem;
+  color: var(--ifm-color-primary);
+}
