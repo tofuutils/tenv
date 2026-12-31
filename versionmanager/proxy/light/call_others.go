@@ -1,6 +1,8 @@
+//go:build !windows
+
 /*
  *
- * Copyright 2024 tofuutils authors.
+ * Copyright 2026 tofuutils authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,10 +20,21 @@
 
 package lightproxy
 
-import "os"
+import (
+	"os"
+	"os/exec"
+	"syscall"
 
-func transmitSignal(signalReceiver <-chan os.Signal, process *os.Process) {
-	for range signalReceiver {
-		_ = process.Signal(os.Interrupt)
+	"github.com/tofuutils/tenv/v4/config/cmdconst"
+)
+
+// Replace the current process, so tenv directly receives every signal, once.
+func callTenv(execName string, cmdArgs []string) {
+	cmd := exec.Command(cmdconst.TenvName, cmdArgs...) //nolint
+	if cmd.Err != nil {
+		exitWithErrorMsg(execName, cmd.Err)
 	}
+
+	// return only on failure
+	exitWithErrorMsg(execName, syscall.Exec(cmd.Path, cmd.Args, os.Environ())) //nolint:gosec // same call as with os/exec
 }

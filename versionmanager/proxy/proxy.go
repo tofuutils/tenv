@@ -61,7 +61,7 @@ func Exec(conf *config.Config, builderFunc builder.Func, hclParser *hclparse.Par
 
 	cmd := exec.CommandContext(ctx, execPath, cmdArgs...)
 
-	cmdproxy.Run(cmd, conf.GithubActions, conf.Getenv)
+	cmdproxy.Exec(cmd, conf.GithubActions, conf.Getenv)
 }
 
 func ExecPath(installPath string, version string, execName string, conf *config.Config) string {

@@ -1,8 +1,6 @@
-//go:build !windows
-
 /*
  *
- * Copyright 2024 tofuutils authors.
+ * Copyright 2026 tofuutils authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,12 +16,16 @@
  *
  */
 
-package lightproxy
+package cmdproxy
 
-import "os"
+import (
+	"os/exec"
 
-func transmitSignal(signalReceiver <-chan os.Signal, _ *os.Process) {
-	for range signalReceiver { //nolint
-		// discard signals on non Windows OS (already send to whole process group)
-	}
+	configutils "github.com/tofuutils/tenv/v4/config/utils"
+)
+
+// Exec runs the command as a child process, since Windows can not replace a process.
+// Never return.
+func Exec(cmd *exec.Cmd, gha bool, getenv configutils.GetenvFunc) {
+	Run(cmd, gha, getenv)
 }

@@ -19,41 +19,20 @@
 package lightproxy
 
 import (
-	"errors"
 	"fmt"
 	"os"
-	"os/exec"
-	"os/signal"
 
 	"github.com/tofuutils/tenv/v4/config/cmdconst"
 )
 
+// Always call os.Exit or replace the current process.
 func Exec(execName string) {
 	cmdArgs := make([]string, len(os.Args)+1)
 	cmdArgs[0], cmdArgs[1] = cmdconst.CallSubCmd, execName
 	copy(cmdArgs[2:], os.Args[1:])
 
 	// proxy to selected version
-	cmd := exec.Command(cmdconst.TenvName, cmdArgs...) //nolint
-	cmd.Stderr = os.Stderr
-	cmd.Stdin = os.Stdin
-	cmd.Stdout = os.Stdout
-	err := cmd.Start()
-	if err != nil {
-		exitWithErrorMsg(execName, err)
-	}
-
-	signalChan := make(chan os.Signal, 1)
-	go transmitSignal(signalChan, cmd.Process)
-	signal.Notify(signalChan, os.Interrupt)
-
-	if err = cmd.Wait(); err != nil {
-		var exitError *exec.ExitError
-		if ok := errors.As(err, &exitError); ok {
-			os.Exit(exitError.ExitCode())
-		}
-		exitWithErrorMsg(execName, err)
-	}
+	callTenv(execName, cmdArgs)
 }
 
 func exitWithErrorMsg(execName string, err error) {
