@@ -78,5 +78,5 @@ func ExecAgnostic(conf *config.Config, hclParser *hclparse.Parser, cmdArgs []str
 
 	cmd := exec.CommandContext(ctx, execPath, cmdArgs...)
 
-	cmdproxy.Run(cmd, conf.GithubActions, conf.Getenv)
+	cmdproxy.Exec(cmd, conf.GithubActions, conf.Getenv)
 }

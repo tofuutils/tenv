@@ -20,6 +20,9 @@ package cmdproxy
 
 import "os"
 
+// signals which should not end tenv before the command when tenv relays its output (must not be empty).
+var relaySignals = []os.Signal{os.Interrupt} //nolint:gochecknoglobals
+
 func transmitIncreasingSignal(signalReceiver <-chan os.Signal, process *os.Process) {
 	first := true
 	for range signalReceiver {

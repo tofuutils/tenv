@@ -20,10 +20,17 @@
 
 package cmdproxy
 
-import "os"
+import (
+	"os"
+	"syscall"
+)
+
+// signals which should not end tenv before the command when tenv relays its output (must not be empty).
+var relaySignals = []os.Signal{os.Interrupt, syscall.SIGTERM} //nolint:gochecknoglobals
 
 func transmitIncreasingSignal(signalReceiver <-chan os.Signal, _ *os.Process) {
 	for range signalReceiver { //nolint
-		// discard signals on non Windows OS (already send to whole process group)
+		// discard signals on non Windows OS (already send to whole process group),
+		// sending them again could make the command exit without cleaning
 	}
 }

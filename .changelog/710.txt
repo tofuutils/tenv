@@ -1,0 +1,3 @@
+```release-note:bug
+Let the proxied command receive SIGTERM on non-Windows systems, so it can stop cleanly and release its state lock
+```
