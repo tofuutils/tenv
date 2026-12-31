@@ -5,7 +5,9 @@
   width: 100%;
 }
 
-.featureSvg {
-  height: 200px;
-  width: 200px;
+.featureIcon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.5rem;
+  color: var(--ifm-color-primary);
 }

@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'tenv',
   tagline: 'OpenTofu, Terraform, Terragrunt, Terramate and Atmos version manager, written in Go.',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/favicon.png',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -26,6 +26,7 @@ const config: Config = {
   projectName: 'tenv', // Usually your repo name.
 
   onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
@@ -38,6 +39,7 @@ const config: Config = {
   plugins: [
     ['@easyops-cn/docusaurus-search-local', {
       hashed: true,
+      indexBlog: false,
     }],
   ],
   presets: [
@@ -46,10 +48,6 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/tofuutils/tenv/tree/main/docs/',
         },
         blog: false,
         theme: {
@@ -60,8 +58,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Replace with your project's social card
-    image: 'img/docusaurus-social-card.jpg',
+    image: 'img/tenv-social-card.png',
     colorMode: {
       respectPrefersColorScheme: true,
     },
@@ -92,8 +89,8 @@ const config: Config = {
           title: 'Docs',
           items: [
             {
-              label: 'Introduction',
-              to: '/docs/intro',
+              label: 'About The Project',
+              to: '/docs/about-the-project',
             },
             {
               label: 'Getting Started',
@@ -115,15 +112,6 @@ const config: Config = {
             {
               label: 'Issues',
               href: 'https://github.com/tofuutils/tenv/issues',
-            },
-          ],
-        },
-        {
-          title: 'More',
-          items: [
-            {
-              label: 'GitHub',
-              href: 'https://github.com/tofuutils/tenv',
             },
           ],
         },
