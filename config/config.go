@@ -77,7 +77,7 @@ type Config struct {
 	Getenv           configutils.GetenvFunc
 	GithubActions    bool
 	GithubToken      string
-	LockPath         string
+	LockPath         string // empty means RootPath, see GetLockPath
 	remoteConfLoaded bool
 	RemoteConfPath   string
 	RootPath         string
@@ -105,7 +105,6 @@ func DefaultConfig() (Config, error) {
 		Arch:             runtime.GOARCH,
 		Atmos:            makeDefaultRemoteConfig(atmosurl.Github, githuburl.Base),
 		Getenv:           EmptyGetenv,
-		LockPath:         tenvPath,
 		remoteConfLoaded: true,
 		RootPath:         tenvPath,
 		SkipInstall:      true,
@@ -149,11 +148,6 @@ func InitConfigFromEnv() (Config, error) {
 		rootPath = filepath.Join(userPath, defaultDirName)
 	}
 
-	lockPath := getenv(envname.TenvLockPath)
-	if lockPath == "" {
-		lockPath = rootPath // Default to root path for backward compatibility
-	}
-
 	quiet, err := getenv.Bool(false, envname.TenvQuiet)
 	if err != nil {
 		return Config{}, err
@@ -183,7 +177,7 @@ func InitConfigFromEnv() (Config, error) {
 		Getenv:           getenv,
 		GithubActions:    getenv.Present(envname.GithubActions),
 		GithubToken:      githubToken,
-		LockPath:         lockPath,
+		LockPath:         getenv(envname.TenvLockPath),
 		RemoteConfPath:   getenv(envname.TenvRemoteConf),
 		RootPath:         rootPath,
 		SkipInstall:      !autoInstall,
@@ -197,6 +191,16 @@ func InitConfigFromEnv() (Config, error) {
 		Validation:       ParseValidationMode(getenv(envname.TenvValidation)),
 		WorkPath:         ".",
 	}, nil
+}
+
+// GetLockPath returns the directory of the lock files.
+// (made lazy method : RootPath can be overridden after the config creation, by a flag for example).
+func (conf *Config) GetLockPath() string {
+	if conf.LockPath == "" {
+		return conf.RootPath
+	}
+
+	return conf.LockPath
 }
 
 func (conf *Config) InitDisplayer(proxyCall bool) {
