@@ -807,6 +807,15 @@ Path to a file containing the GitHub App's RSA private key in PEM format. Altern
 </details>
 
 
+<details markdown="1"><summary><b>TENV_LOCK_PATH</b></summary><br>
+
+String (Default: the root path, `${TENV_ROOT}` or the value of the `--root-path`, `-r` flag)
+
+The path to an existing directory where **tenv** creates its lock files (see [lockfile support](#lockfile-support)). When set, it is used even with the `--root-path` flag.
+
+</details>
+
+
 <details markdown="1"><summary><b>TENV_QUIET</b></summary><br>
 
 String (Default: false)
@@ -1968,7 +1977,8 @@ terraform:
 
 **Lock file location and naming:**
 - Default location: `${TENV_ROOT}/{tool}.lock` (e.g., `~/.tenv/OpenTofu.lock`)
-- Can be customized using the `TENV_LOCK_PATH` environment variable
+- With the `--root-path`, `-r` flag, the lock file is in the given directory (e.g., `tenv -r /custom tofu install 1.6.0` uses `/custom/OpenTofu.lock`)
+- Can be customized using the `TENV_LOCK_PATH` environment variable, which takes precedence over both
 - Each tool (OpenTofu, Terraform, Terragrunt, Terramate, Atmos) uses its own lock file
 
 **Parallel execution behavior:**
